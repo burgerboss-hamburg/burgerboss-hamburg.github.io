@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Burger Boss – Smash Burger in Hamburg-Barmbek</title>
 <meta name="description" content="Angus Smash Burger, Crispy Chicken und Veggie in der Fuhlsbüttler Straße 110, Hamburg-Barmbek. Online bestellen mit Lieferung, am Tisch per QR-Code bestellen oder Tisch reservieren.">
-<meta name="theme-color" content="#0b0a0b">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Burger Boss – Eat like a Boss"><meta property="og:description" content="Smash Burger in Hamburg-Barmbek. Lieferung, Bestellen am Tisch und Reservierung online."><meta property="og:type" content="restaurant"><meta property="og:locale" content="de_DE">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -641,6 +641,72 @@ body.hasbar .cbt{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
 #bonp hr{border-top:2px dashed #000}
 @media print{#bonp{font-size:16px;font-weight:800;padding:3mm 1mm;-webkit-text-stroke:.45px #000;text-rendering:geometricPrecision}#bonp .bt{font-size:21px;font-weight:900}#bonp .in{font-size:15px}#bonp hr{border-top:2px dashed #000}#bonp img{filter:grayscale(1) contrast(1.8)}}
 </style>
+<style id="lt">/* ===== Helles Design (Kundenseite) – Farben aus dem Logo: Lila → Pink ===== */
+body:not(.adm-pg){
+  --bg:#fbf8fc;--surface:#ffffff;--surface2:#f5eef8;--surface3:#ece2f1;
+  --ink:#22142b;--muted:#6c5f75;--gold:#7b2d9e;--gold2:#b4256f;--pink:#d9264f;
+  --grad:linear-gradient(100deg,#6e2a99 0%,#a12a86 50%,#d9264f 100%);
+  --line:rgba(123,45,158,.18);--line2:rgba(34,20,43,.1);
+  --accent:#7b2d9e;--on-accent:#fff;--ok:#16a36a;--warn:#b86a00;
+  --pk:var(--gold);--pk2:var(--gold);--am:var(--gold2);--mu:var(--muted);--gl:rgba(123,45,158,.04);--bd:var(--line2);
+  color-scheme:light;background:var(--bg);color:var(--ink)}
+html:has(body:not(.adm-pg)){background:#fbf8fc}
+body:not(.adm-pg) ::selection{background:#7b2d9e;color:#fff}
+/* Kopfzeile */
+body:not(.adm-pg) .bar{background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line2);box-shadow:0 4px 18px rgba(80,30,110,.06)}
+/* Knöpfe mit Logo-Verlauf */
+body:not(.adm-pg) .b{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(123,45,158,.25)}
+body:not(.adm-pg) .b:hover{filter:brightness(1.06)}
+body:not(.adm-pg) .b.ghost,body:not(.adm-pg) .b.alt,body:not(.adm-pg) .b.lt{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}
+body:not(.adm-pg) .b.ghost:hover,body:not(.adm-pg) .b.alt:hover,body:not(.adm-pg) .b.lt:hover{border-color:var(--gold);color:var(--gold)}
+body:not(.adm-pg) .lk{color:var(--gold)}
+/* Startbereich: Logo in Logo-Farben, heller Glanz */
+body:not(.adm-pg) .hm-ic,body:not(.adm-pg) .hm-wm{background:linear-gradient(100deg,#6e2a99 0%,#9b2b8c 40%,#c3277a 62%,#d9264f 100%)!important;background-size:100% 100%!important;animation:none!important}
+body:not(.adm-pg) .hm-ic{filter:drop-shadow(0 12px 28px rgba(123,45,158,.28))}
+body:not(.adm-pg) .hglow{background:radial-gradient(60% 46% at 50% 44%,rgba(161,42,134,.14),rgba(123,45,158,.05) 55%,transparent 75%),radial-gradient(45% 32% at 50% 100%,rgba(217,38,79,.10),transparent 70%)}
+body:not(.adm-pg) .hglow:after{border-color:rgba(123,45,158,.14);box-shadow:inset 0 0 0 28px rgba(123,45,158,.03),0 0 0 60px rgba(123,45,158,.02)}
+body:not(.adm-pg) .hslo{color:var(--gold2)}
+body:not(.adm-pg) .hbg:after{background:linear-gradient(180deg,rgba(251,248,252,0) 40%,rgba(251,248,252,.9) 92%,#fbf8fc 100%)}
+body:not(.adm-pg) .lede{color:var(--muted)}
+/* Laufband */
+body:not(.adm-pg) .mq{background:var(--grad);color:#fff;border-block:0}
+/* Karten & Flächen */
+body:not(.adm-pg) .okp,body:not(.adm-pg) .card{box-shadow:0 10px 30px rgba(80,30,110,.07)}
+body:not(.adm-pg) .vc{background:rgba(255,255,255,.96);color:var(--ink)}
+body:not(.adm-pg) .visit .vimg:after{background:rgba(40,14,55,.25)}
+body:not(.adm-pg) .srch{background:#fff}
+body:not(.adm-pg) .f input::placeholder,body:not(.adm-pg) .f textarea::placeholder,body:not(.adm-pg) .inote input::placeholder{color:#a196a8}
+body:not(.adm-pg) input,body:not(.adm-pg) select,body:not(.adm-pg) textarea{background-color:#fff}
+/* Auswahl-Chips, Slots, Chat */
+body:not(.adm-pg) .chips a.on,body:not(.adm-pg) .slots button.on,body:not(.adm-pg) .seg button.on,body:not(.adm-pg) .pcat button.on{background:var(--grad);border-color:transparent;color:#fff}
+body:not(.adm-pg) .add:hover,body:not(.adm-pg) .cin button,body:not(.adm-pg) .m.me{background:var(--grad);color:#fff}
+body:not(.adm-pg) .cbt{background:#fff;color:var(--gold);border-color:var(--line);box-shadow:0 10px 26px rgba(80,30,110,.18)}
+body:not(.adm-pg) .cbar{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(123,45,158,.3)}
+body:not(.adm-pg) .cbar .b{background:#fff;color:var(--gold);border-color:#fff;box-shadow:none}
+body:not(.adm-pg) .ann{background:var(--grad);color:#fff}
+body:not(.adm-pg) .skip{background:var(--gold);color:#fff}
+body:not(.adm-pg) .toast{background:#22142b;color:#fff}
+body:not(.adm-pg) #mdlg{background:rgba(34,20,43,.55)}
+body:not(.adm-pg) #mdlg .mo.on{background:rgba(123,45,158,.08)}
+body:not(.adm-pg) .mgo{background:var(--grad);color:#fff;border:0}
+/* ===== Speisekarte: Produkt-Karten mit Platz für Fotos ===== */
+body:not(.adm-pg) .cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:stretch}
+body:not(.adm-pg) .cat>h2,body:not(.adm-pg) .cat>.cn{grid-column:1/-1}
+body:not(.adm-pg) .cat>h2{color:var(--gold);margin-bottom:0}
+body:not(.adm-pg) .mi,body:not(.adm-pg) .mi.np{grid-template-columns:108px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:4px 14px;align-items:start;padding:12px;background:#fff;border:1px solid var(--line2);border-radius:18px;box-shadow:0 6px 20px rgba(80,30,110,.06);transition:box-shadow .2s,transform .2s}
+body:not(.adm-pg) .mi:hover{box-shadow:0 10px 28px rgba(80,30,110,.12)}
+body:not(.adm-pg) .mi .ph{grid-column:1;grid-row:1/-1;width:108px;height:108px;border-radius:14px;object-fit:cover;align-self:center;background:var(--surface2)}
+body:not(.adm-pg) .mi .phx{display:block;position:relative;background:linear-gradient(135deg,#f4ecf8,#fbe9f0)}
+body:not(.adm-pg) .mi .phx:before{content:"";position:absolute;inset:28%;background:linear-gradient(100deg,#6e2a99,#d9264f);opacity:.35;-webkit-mask:var(--icn) center/contain no-repeat;mask:var(--icn) center/contain no-repeat}
+body:not(.adm-pg) .mi .nm,body:not(.adm-pg) .mi.np .nm{grid-column:2;grid-row:1;font-size:1rem}
+body:not(.adm-pg) .mi .ds,body:not(.adm-pg) .mi.np .ds{grid-column:2;grid-row:2;font-size:.875rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+body:not(.adm-pg) .mi .mn,body:not(.adm-pg) .mi.np .mn{grid-column:2;grid-row:3;min-height:32px;color:var(--gold)}
+body:not(.adm-pg) .mi .pr,body:not(.adm-pg) .mi.np .pr{grid-column:2;grid-row:4;align-self:center;font-size:1.0625rem;color:var(--gold2)}
+body:not(.adm-pg) .mi .add,body:not(.adm-pg) .mi.np .add{grid-column:2;grid-row:4;justify-self:end;align-self:center;width:42px;height:42px;background:var(--grad);border:0;color:#fff;box-shadow:0 6px 16px rgba(123,45,158,.28)}
+body:not(.adm-pg) .mi .add:disabled{background:var(--surface3);box-shadow:none;color:var(--muted)}
+body:not(.adm-pg) .mi.off{opacity:.6}
+@media(max-width:380px){body:not(.adm-pg) .mi,body:not(.adm-pg) .mi.np{grid-template-columns:88px minmax(0,1fr)}body:not(.adm-pg) .mi .ph{width:88px;height:88px}}
+</style>
 </head><body>
 <a class="skip" href="#" onclick="event.preventDefault();document.querySelector('main').focus()">Zum Inhalt springen</a>
 <p class="ann" hidden></p>
@@ -734,7 +800,7 @@ const SD={
 const clone=o=>JSON.parse(JSON.stringify(o));
 const deep=(a,b)=>{if(b&&typeof b==='object'&&!Array.isArray(b)){const o=Object.assign({},a);Object.keys(b).forEach(k=>{o[k]=a&&typeof a[k]==='object'&&a[k]&&!Array.isArray(a[k])?deep(a[k],b[k]):b[k]});return o}return b===undefined?a:b};
 let S=clone(SD);
-const applyTheme=()=>{document.documentElement.style.setProperty('--accent',/^#[0-9a-f]{6}$/i.test(S.accent)?S.accent:SD.accent)};
+const applyTheme=()=>{try{if(!document.documentElement.style.getPropertyValue('--icn'))document.documentElement.style.setProperty('--icn',`url("${IMG.icon}")`)}catch(e){}document.documentElement.style.setProperty('--accent',/^#[0-9a-f]{6}$/i.test(S.accent)?S.accent:SD.accent)};
 const telHref=t=>'tel:'+String(t).replace(/[^\d+]/g,'');
 const waNum=t=>{let d=String(t).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);return d};
 const mapsHref=()=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.c.addr1+' '+S.c.addr2);
@@ -979,7 +1045,7 @@ function closeRes(){$$('.res.op').forEach(r=>r.classList.remove('op'))}
 let mq='';
 function Menu(){const C=cats();return `<div class="pg"><h1 data-r>Speisekarte</h1><p class="intro" data-r>${esc(S.t.menuIntro)}</p>
  <div class="mh">${omode&&modeOn(omode)?`<div class="tban"><span>${omode==='tisch'?(myT?`Du bestellst an Tisch ${myT}`:'Du bestellst im Restaurant'):MODES[omode][0]}${omode==='tisch'?' · Bezahlt wird am Ende':''}</span><a class="lk" href="#bestellen">Ändern</a></div>`:`<div class="tban"><span>Wie möchtest du bestellen?</span><a class="lk" href="#bestellen">Auswählen</a></div>`}${SearchBox('mq2','Was hast du Hunger auf?')}<nav class="chips" aria-label="Kategorien">${C.map((c,k)=>`<a href="#menu" data-c="c${k}" onclick="event.preventDefault();document.getElementById('c${k}').scrollIntoView({behavior:RM?'auto':'smooth'})">${esc(c.c)}</a>`).join('')}</nav></div>
- ${C.map((c,k)=>`<section class="cat" id="c${k}" aria-labelledby="ch${k}"><h2 id="ch${k}">${esc(c.c)}</h2>${c.nt?`<p class="cn">${esc(c.nt)}</p>`:''}${c.it.map(x=>{const im=db.im[x.i];return `<div class="mi ${im?'':'np'} ${x.off?'off':''}" data-s="${esc(norm(x.n+' '+x.d+' '+c.c))}">${im?`<img class="ph" src="${im}" alt="${esc(x.n)}" loading="lazy" width="84" height="84">`:''}<span class="nm">${esc(x.n)}</span>${x.d?`<span class="ds">${esc(x.d)}</span>`:''}${c.b&&!x.off?`<label class="mn"><input type="checkbox" id="m_${x.i}">als Menü (+${eur(MENU_ADD)})</label>`:''}<span class="pr">${x.off?'Ausverkauft':eur(x.p)}</span><button class="add" ${x.off?'disabled':''} onclick="add('${x.i}')" aria-label="${esc(x.n)} in den Warenkorb">${IC.plus}</button></div>`}).join('')}</section>`).join('')}
+ ${C.map((c,k)=>`<section class="cat" id="c${k}" aria-labelledby="ch${k}"><h2 id="ch${k}">${esc(c.c)}</h2>${c.nt?`<p class="cn">${esc(c.nt)}</p>`:''}${c.it.map(x=>{const im=db.im[x.i];return `<div class="mi ${im?'':'np'} ${x.off?'off':''}" data-s="${esc(norm(x.n+' '+x.d+' '+c.c))}">${im?`<img class="ph" src="${im}" alt="${esc(x.n)}" loading="lazy" width="108" height="108">`:'<span class="ph phx" aria-hidden="true"></span>'}<span class="nm">${esc(x.n)}</span>${x.d?`<span class="ds">${esc(x.d)}</span>`:''}${c.b&&!x.off?`<label class="mn"><input type="checkbox" id="m_${x.i}">als Menü (+${eur(MENU_ADD)})</label>`:''}<span class="pr">${x.off?'Ausverkauft':eur(x.p)}</span><button class="add" ${x.off?'disabled':''} onclick="add('${x.i}')" aria-label="${esc(x.n)} in den Warenkorb">${IC.plus}</button></div>`}).join('')}</section>`).join('')}
  <p class="nores" hidden id="nores">Nichts gefunden. Probier ein anderes Wort.</p></div>
  <div class="cbar hid"><span class="ct"></span><a class="b" href="#order">Zur Kasse</a></div>`}
 function initMenu(){const i=$('#mq2');const f=()=>{const q=norm(i.value).trim().split(/\s+/).filter(Boolean);mq=i.value;i.closest('.srch').classList.toggle('has',!!i.value);let any=false;
