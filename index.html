@@ -920,7 +920,7 @@ function mDraw(){let w=document.getElementById('mdlg');if(!mPick){if(w)w.remove(
  const fr=MFRIES.map(f=>row('radio','mf',f[0],mPick.f===f[0],f[1]?'+'+eur(f[1]):'inklusive',`mPick.f=this.value;mDraw()`)).join('');
  const exl=o.e.map(y=>`<label class="mo ${mPick.x.includes(y.i)?'on':''}"><input type="checkbox" ${mPick.x.includes(y.i)?'checked':''} onchange="mTog('${y.i}',this.checked)"><span class="mon">${esc(y.n)}</span><b class="mop">+${eur(y.p)}</b></label>`).join('');
  w.innerHTML=`<div class="mbox"><button class="mx" onclick="mPick=null;mDraw()" aria-label="Schließen">✕</button><h3>${esc(x.n)} als Menü</h3><p class="mu">Mit Pommes und 0,33l Softgetränk. Ketchup oder Mayo ist inklusive, andere Saucen gegen Aufpreis.</p><h4>Sauce</h4><div class="mol">${o.d.map(y=>opt('s',y,mExtra(y))).join('')}</div><h4>Beilage</h4><div class="mol">${fr}</div><h4>Getränk</h4><div class="mol">${o.g.map(y=>opt('g',y,0)).join('')}</div>${o.e.length?`<h4>Extras <small>(optional)</small></h4><div class="mol">${exl}</div>`:''}<button class="btn mgo" onclick="mGo()">In den Warenkorb · ${eur(x.p+MENU_ADD+c.a)}</button></div>`;w.scrollTop=st}
-function mGo(){if(!mPick)return;const c=mCalc(),p=mPick;mPick=null;mDraw();addItem(p.i,true,p.btn,{t:c.t,a:c.a})}
+function mGo(){if(!mPick)return;const c=mCalc(),p=mPick;mPick=null;mDraw();addItem(p.i,true,p.btn,{t:c.t,a:c.a,sel:c.sel})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mPick){mPick=null;mDraw()}});
 /* ---- Produktfoto groß ansehen ---- */
 function zoomClose(){const z=document.getElementById('zoom');if(z){z.remove();document.body.style.overflow=''}}
@@ -1167,7 +1167,7 @@ async function place(){if(placing)return;const err=$('#oerr'),g=i=>v(i).trim();
  const items=cart.map(l=>({n:l.n,p:l.p,q:l.q,note:(l.note||'').trim()}));
  const fee=omode==='lieferung'?(+S.del.fee||0):0;if(fee)items.push({n:'Liefergebühr',p:fee,q:1,note:''});
  const k=ptsKey(tel),red=ptsUse&&ptsInfo&&ptsInfo.k===k&&ptsInfo.p>=S.pts.need?+S.pts.need:0;if(red)items.push({n:`Boss-Club-Rabatt (${red} Punkte)`,p:-(+S.pts.eur),q:1,note:''});
- const pm=(document.querySelector('input[name=cp]:checked')||{}).value||'Bar';const srvItems=cart.map(l=>({i:l.i,m:!!(l.m||/^[^|#]*m(\||#|$)/.test(l.k)),sel:l.sel||null,q:l.q,note:(l.note||'').trim()}));
+ const pm=(document.querySelector('input[name=cp]:checked')||{}).value||'Bar';const selOf=l=>{if(l.sel)return l.sel;const m=/ als Menü \((.*)\)$/.exec(l.n||'');if(!m)return null;const p=m[1].split(', '),o=mOpts(),x=p.filter(t=>t.startsWith('+ ')).map(t=>(o.e.find(y=>y.n===t.slice(2))||{}).i).filter(Boolean),q=p.filter(t=>!t.startsWith('+ '));return q.length>=3?{s:q[0],f:q[1],g:q[2],x}:{f:q[0],g:q[1],x}};const srvItems=cart.map(l=>{const m=!!(l.m||/^[^|#]*m(\||#|$)/.test(l.k));return{i:l.i,m,sel:m?selOf(l):null,q:l.q,note:(l.note||'').trim()}});
  const o={src:omode==='tisch'?'Tisch-QR':'Online',name:n,tel,e,items,paid:false,note:''};
  if(omode==='tisch'){o.mode='Vor Ort';o.tb=+v('ttb')||myT||1;o.pay=''}
  if(omode==='abholung'){o.mode='Abholung';o.tb=null;o.pay=pm+' bei Abholung';o.pickup=v('cpt')||'ASAP'}
