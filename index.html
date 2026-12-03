@@ -890,6 +890,8 @@ const isBurgerCat=i=>cats().some(c=>c.b&&c.it.some(x=>x.i===i));
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'');
 function search(q){q=norm(q).trim();if(!q)return[];const w=q.split(/\s+/);const r=[];cats().forEach(c=>c.it.forEach(x=>{const hay=norm(x.n+' '+x.d+' '+c.c);if(w.every(t=>hay.includes(t))){let sc=norm(x.n).startsWith(q)?3:norm(x.n).includes(q)?2:1;r.push({...x,c:c.c,b:c.b,sc})}}));return r.sort((a,b)=>b.sc-a.sc)}
 const hiQ=(t,q)=>{t=esc(t);q=q.trim();if(!q)return t;const i=norm(t).indexOf(norm(q));if(i<0||norm(t).length!==t.length)return t;return t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length)};
+const API='https://gclzbsnpifvxcizuepto.supabase.co/functions/v1/';
+async function api(fn,d){let r;try{r=await fetch(API+fn,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})}catch(e){throw new Error('Keine Verbindung. Bitte Internet prüfen oder ruf uns an: '+S.c.tel)}let j={};try{j=await r.json()}catch(e){}if(!r.ok||!j.ok){const x=new Error(j.error||'Fehler – bitte ruf uns an: '+S.c.tel);x.srv=1;throw x}return j}
 const mk=async o=>{if(FBon){try{o.id=await FB.nextId()}catch(e){if(!staff)throw e;o.id=10000+Math.floor(Math.random()*89999)}}else o.id=101+db.o.length;o.t=Date.now();o.st='neu';o.total=o.items.reduce((s,l)=>s+l.p*l.q,0);o.paid=!!o.paid;if(!o.tb&&o.mode!=='Lieferung'&&!o.pg)o.pg=pgTok();if(FBon&&!staff){await FB.put('orders',o.id,o)}else{db.o.push(o);save()}return o};
 const tm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 /* ---------- Warenkorb ---------- */
@@ -900,7 +902,7 @@ const setMode=m=>{omode=m;try{sessionStorage.setItem('bbM',m)}catch(e){}};
 const MODES={tisch:['Im Restaurant','Am Tisch essen – wir bringen es dir an den Tisch'],abholung:['Abholen','Selbst abholen oder zum Mitnehmen'],lieferung:['Lieferung','Wir bringen es zu dir nach Hause']};
 const modeOn=m=>S.pause?false:m==='tisch'?S.tisch.on:m==='lieferung'?S.del.on:!(S.pick&&S.pick.on===false);
 const coHash=()=>'#order';
-function addItem(i,asMenu,btn,opt){const x=find(i);if(!x||x.off)return;const m=!!asMenu&&isBurgerCat(i),ex=m&&opt?` (${opt.t})`:'',k0=i+(m?'m':'')+(ex?'|'+opt.t:'');const l=cart.find(c=>c.k.split('#')[0]===k0&&!c.note);l?l.q++:cart.push({k:k0+'#'+Date.now().toString(36),i,n:x.n+(m?' als Menü':'')+ex,p:Math.round((x.p+(m?MENU_ADD+(opt&&opt.a||0):0))*100)/100,q:1,note:''});saveCart();updCart();
+function addItem(i,asMenu,btn,opt){const x=find(i);if(!x||x.off)return;const m=!!asMenu&&isBurgerCat(i),ex=m&&opt?` (${opt.t})`:'',k0=i+(m?'m':'')+(ex?'|'+opt.t:'');const l=cart.find(c=>c.k.split('#')[0]===k0&&!c.note);l?l.q++:cart.push({k:k0+'#'+Date.now().toString(36),i,m,sel:m&&opt?opt.sel:null,n:x.n+(m?' als Menü':'')+ex,p:Math.round((x.p+(m?MENU_ADD+(opt&&opt.a||0):0))*100)/100,q:1,note:''});saveCart();updCart();
  if(btn){btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}toast(x.n+(m?' als Menü':'')+' ist im Warenkorb')}
 /* ---- Menü: Sauce, Beilage, Getränk und Extras wählen ---- */
 const MFREE=['Ketchup','Mayo'],MFREE_P=0.5,MUPG=1.5,MFRIES=[['Pommes',0],['Süßkartoffel Pommes',MUPG],['Twister Pommes',MUPG]];
@@ -909,7 +911,7 @@ function mOpts(){const C=cats(),it=re=>(C.find(c=>re.test(c.c))||{it:[]}).it.fil
 function mExtra(x){return MFREE.includes(x.n)?0:Math.max(0,Math.round((x.p-MFREE_P)*100)/100)}
 function mCalc(){const o=mOpts(),sd=o.d.find(y=>y.n===mPick.s),fr=MFRIES.find(f=>f[0]===mPick.f)||MFRIES[0],ex=o.e.filter(y=>mPick.x.includes(y.i));
  const a=Math.round(((sd?mExtra(sd):0)+fr[1]+ex.reduce((t,y)=>t+y.p,0))*100)/100;
- const t=[mPick.s,fr[0],mPick.g,...ex.map(y=>'+ '+y.n)].filter(Boolean).join(', ');return{a,t}}
+ const t=[mPick.s,fr[0],mPick.g,...ex.map(y=>'+ '+y.n)].filter(Boolean).join(', ');return{a,t,sel:{s:mPick.s,f:fr[0],g:mPick.g,x:ex.map(y=>y.i)}}}
 function menuPick(i,btn){const x=find(i);if(!x)return;const o=mOpts();if(!o.g.length){addItem(i,true,btn);return}const fs=o.d.find(y=>MFREE.includes(y.n))||o.d[0];mPick={i,btn,s:fs?fs.n:'Ketchup',f:'Pommes',g:o.g[0].n,x:[]};mDraw()}
 function mTog(id,on){if(!mPick)return;mPick.x=mPick.x.filter(v=>v!==id);if(on)mPick.x.push(id);mDraw()}
 function mDraw(){let w=document.getElementById('mdlg');if(!mPick){if(w)w.remove();document.body.style.overflow='';return}const st=w?w.scrollTop:0;if(!w){w=document.createElement('div');w.id='mdlg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.onclick=e=>{if(e.target===w){mPick=null;mDraw()}};document.body.appendChild(w)}document.body.style.overflow='hidden';const x=find(mPick.i),o=mOpts(),c=mCalc();
@@ -1153,7 +1155,7 @@ function PtsBox(){const earn=ptsEarn(cartT());if(!S.pts.on)return '';const k=pts
  return h}
 let ptsT=0;
 function ptsCheck(){clearTimeout(ptsT);ptsT=setTimeout(async()=>{const k=ptsKey(ofm.ctel||'');if(!k){ptsInfo=null;ptsUse=false}else{ptsInfo={k,p:await ptsGet(k)}}const b=$('#ptsbox');if(b)b.innerHTML=PtsBox()},500)}
-async function ptsGet(k){try{if(FBon&&FB.get){const d=await FB.get('loyalty',k);return d&&+d.p||0}return (db.loy&&db.loy[k]&&db.loy[k].p)||0}catch(e){return 0}}
+async function ptsGet(k){try{if(FBon&&!staff){const j=await api('gast',{a:'pts',t:k});return +j.p||0}if(FBon&&FB.get){const d=await FB.get('loyalty',k);return d&&+d.p||0}return (db.loy&&db.loy[k]&&db.loy[k].p)||0}catch(e){return 0}}
 function fieldErr(ids){ids.forEach(i=>{const e=document.getElementById(i);if(e)e.setAttribute('aria-invalid',e.value.trim()?'false':'true')})}
 async function place(){if(placing)return;const err=$('#oerr'),g=i=>v(i).trim();
  const n=g('cn'),tel=g('ctel'),e=g('ce');let req=[];
@@ -1165,14 +1167,14 @@ async function place(){if(placing)return;const err=$('#oerr'),g=i=>v(i).trim();
  const items=cart.map(l=>({n:l.n,p:l.p,q:l.q,note:(l.note||'').trim()}));
  const fee=omode==='lieferung'?(+S.del.fee||0):0;if(fee)items.push({n:'Liefergebühr',p:fee,q:1,note:''});
  const k=ptsKey(tel),red=ptsUse&&ptsInfo&&ptsInfo.k===k&&ptsInfo.p>=S.pts.need?+S.pts.need:0;if(red)items.push({n:`Boss-Club-Rabatt (${red} Punkte)`,p:-(+S.pts.eur),q:1,note:''});
- const pm=(document.querySelector('input[name=cp]:checked')||{}).value||'Bar';
+ const pm=(document.querySelector('input[name=cp]:checked')||{}).value||'Bar';const srvItems=cart.map(l=>({i:l.i,m:!!(l.m||/^[^|#]*m(\||#|$)/.test(l.k)),sel:l.sel||null,q:l.q,note:(l.note||'').trim()}));
  const o={src:omode==='tisch'?'Tisch-QR':'Online',name:n,tel,e,items,paid:false,note:''};
  if(omode==='tisch'){o.mode='Vor Ort';o.tb=+v('ttb')||myT||1;o.pay=''}
  if(omode==='abholung'){o.mode='Abholung';o.tb=null;o.pay=pm+' bei Abholung';o.pickup=v('cpt')||'ASAP'}
  if(omode==='lieferung'){const ad={str:g('cstr'),hnr:g('chnr'),plz:g('cplz'),ort:g('cort'),kl:g('ckl')};o.mode='Lieferung';o.tb=null;o.ad=ad;o.addr=`${ad.str} ${ad.hnr}, ${ad.plz} ${ad.ort}`+(ad.kl?` (${ad.kl})`:'');o.pay=pm+' bei Lieferung'}
  if(k)o.pts={k,red};
  if(!modeOn(omode)){err.textContent='Online-Bestellungen sind gerade pausiert. Ruf uns gern an: '+S.c.tel;return}
- placing=true;busy(1);err.textContent='';try{done=await mk(o)}catch(x){placing=false;busy(0);console.warn(x);err.textContent='Die Bestellung konnte nicht gesendet werden. Bitte Internet prüfen und erneut versuchen – oder ruf uns an: '+S.c.tel;return}
+ placing=true;busy(1);err.textContent='';try{if(FBon&&!staff){const j=await api('bestellung',{mode:omode,tb:o.tb,name:n,tel,e,pickup:o.pickup,ad:o.ad,pay:pm,usePts:!!red,items:srvItems,website:(document.getElementById('hpw')||{}).value||''});if(j.pay){cart=[];saveCart();location.href=j.pay;return}done=Object.assign(o,j.order)}else done=await mk(o)}catch(x){placing=false;busy(0);console.warn(x);err.textContent=x.srv?x.message:'Die Bestellung konnte nicht gesendet werden. Bitte Internet prüfen und erneut versuchen – oder ruf uns an: '+S.c.tel;return}
  if(omode==='tisch'){myT=o.tb;try{sessionStorage.setItem('bbT',String(o.tb))}catch(e){}}
  placing=false;cart=[];saveCart();ofm={};ptsUse=false;ptsInfo=null;render();top0()}
 function Done(d){const tisch=d.mode==='Vor Ort';const earn=d.pts?ptsEarn(d.items.filter(l=>l.p>0&&l.n!=='Liefergebühr').reduce((s,l)=>s+l.p*l.q,0)):0;
@@ -1205,7 +1207,7 @@ function bindStreet(){const i=$('#cstr'),r=$('#cstrr');if(!i)return;if(!$('#cort
  i.addEventListener('blur',()=>setTimeout(close,150))}
 /* ---------- Reservieren ---------- */
 let rdone=null,rf={d:'',u:'',p:2};
-async function saveRes(r){r.id=Date.now();r.st='ok';if(FBon){try{await FB.put('reservations',r.id,r)}catch(e){r.st='offen';await FB.put('reservations',r.id,r)}}else{db.r.push(r);save()}
+async function saveRes(r){if(FBon&&!staff){const j=await api('gast',Object.assign({a:'res'},r));Object.assign(r,j.r);if(j.mail)return r}else{r.id=Date.now();r.st='ok';if(FBon){try{await FB.put('reservations',r.id,r)}catch(e){r.st='offen';await FB.put('reservations',r.id,r)}}else{db.r.push(r);save()}}
  if(r.st==='ok'&&r.e&&mailOn())sendMail(r.e,r.n,'Ihre Reservierung bei Burger Boss ist bestätigt',msgR(r)).catch(e=>console.warn('Mail',e));return r}
 function Res(){if(!rdone&&S.res&&S.res.on===false)return `<div class="pg"><h1 data-r>Reservieren</h1><p class="intro" data-r>Online-Reservierungen sind gerade nicht möglich. Ruf uns gern an.</p><div class="acts" data-r><a class="b" href="${telHref(S.c.tel)}">📞 ${esc(S.c.tel)}</a></div></div>`;if(rdone){const r=rdone;return `<div class="pg"><div class="okp">${r.st==='ok'?`<h1>Reserviert, ${esc(r.n)}!</h1><p>Dein Tisch für <b>${r.p} ${r.p>1?'Personen':'Person'}</b> am <b>${new Date(r.d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})} um ${r.u} Uhr</b> ist bestätigt. Wir freuen uns auf dich!</p>${r.e?`<p class="sm">Die Bestätigung kommt auch per E-Mail an ${esc(r.e)}.</p>`:''}`:`<h1>Fast geschafft, ${esc(r.n)}!</h1><p>Deine Anfrage für <b>${r.p} ${r.p>1?'Personen':'Person'}</b> am <b>${new Date(r.d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})} um ${r.u} Uhr</b> ist bei uns.</p><p class="sm">${r.e?`Sobald wir bestätigen, bekommst du eine E-Mail an ${esc(r.e)}.`:'Wir bestätigen dir den Tisch telefonisch.'}</p>`}<div class="acts"><a class="b" href="#menu">Schon mal die Karte ansehen</a><button class="lk" onclick="rdone=null;render()">Weitere Reservierung</button></div></div></div>`}
  const today=ymd(berlin());if(!rf.d||rf.d<today)rf.d=today;let sl=slotsFor(rf.d);
@@ -1237,7 +1239,7 @@ function RevBox(){const g=S.rev&&S.rev.on&&S.rev.g;
  return `<form class="panel" data-r data-act="rate" onsubmit="event.preventDefault()" novalidate><div class="starp big">${STARS(vs)}</div><h2 style="margin-top:14px">${fb?'Das tut uns leid. Was können wir besser machen?':'Erzähl uns mehr'}</h2>${fv('vn','Name',{a:'autocomplete="given-name"'})}<label class="f">${fb?'Was ist passiert?':'Deine Meinung'}<textarea id="vt" rows="4"></textarea></label>${fb?fv('vk','Telefon oder E-Mail, falls wir uns melden dürfen',{opt:1}):''}<p class="err" id="verr" role="alert"></p><button class="b full">${fb?'Feedback senden':'Bewertung senden'}</button></form>`}
 function Rev(){const L=db.v.filter(x=>x.a&&!x.fb);return `<div class="pg"><h1 data-r>Bewertungen</h1><p class="intro" data-r>${L.length?`Das sagen unsere Gäste.`:'Sag uns, wie es dir geschmeckt hat.'}</p><div class="two">${RevBox()}<div>${L.slice().reverse().map(x=>`<div class="rv" data-r><span class="st" aria-label="${x.s} von 5 Sternen">${'★'.repeat(x.s)}${'☆'.repeat(5-x.s)}</span><blockquote>„${esc(x.t)}“</blockquote><span class="who">${esc(x.n)}</span></div>`).join('')}</div></div></div>`} // taste-skill-ignore: rating stars
 async function rate(){const fb=vs<=3;if(!v('vn').trim()||!v('vt').trim()){$('#verr').textContent='Bitte Name und Text ausfüllen.';return}const x={id:Date.now(),n:v('vn').trim(),s:vs,t:v('vt').trim(),a:0};if(fb){x.fb=1;x.k=v('vk').trim()}
- if(FBon&&!staff){try{await FB.put('reviews',x.id,x)}catch(e){$('#verr').textContent='Konnte nicht gesendet werden. Bitte später erneut versuchen.';return}}else{db.v.push(x);save()}ofm={};vstep=2;if(!fb)toast('Danke! Deine Bewertung erscheint nach der Freischaltung.');render();top0()}
+ if(FBon&&!staff){try{await api('gast',{a:'rev',n:x.n,s:x.s,t:x.t,k:x.k||''})}catch(e){$('#verr').textContent=e.srv?e.message:'Konnte nicht gesendet werden. Bitte später erneut versuchen.';return}}else{db.v.push(x);save()}ofm={};vstep=2;if(!fb)toast('Danke! Deine Bewertung erscheint nach der Freischaltung.');render();top0()}
 function toast(t,warn){$$('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast'+(warn?' err2':'');d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
 /* ---------- E-Mail (EmailJS) ---------- */
 const loadJS=(u)=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`)){const w=()=>window.emailjs?ok():setTimeout(w,100);return w()}const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -1271,7 +1273,7 @@ const ALIAS={kueche:KITCHEN_EM,'küche':KITCHEN_EM,admin:ADMIN_EM,kellner:KELLNE
 let logging=false;
 async function login(){if(logging)return;const raw=v('lu').trim().toLowerCase(),em=ALIAS[raw]||raw;if(!FBon){toast('Keine Verbindung zum Server. Bitte Internet prüfen und Seite neu laden.',1);return}if(!em||!v('lp')){toast('Bitte E-Mail und Passwort eingeben.',1);return}
  selRole=lstep||'admin';try{sessionStorage.setItem('bbRole',selRole)}catch(e){}
- unlockAudio();askNotify();logging=true;try{await FB.login(em,v('lp'));unlockAudio()}catch(e){toast('E-Mail oder Passwort falsch.',1)}logging=false}
+ unlockAudio();askNotify();logging=true;try{await FB.login(em,v('lp'));unlockAudio()}catch(e){toast('E-Mail oder Passwort falsch.',1);api('gast',{a:'loginfail',em}).catch(()=>{})}logging=false}
 function logout(){lstep=null;try{sessionStorage.removeItem('bbRole')}catch(e){}if(FBon)FB.logout();else{adm=false;role=null;render()}}
 
 /* ---- Boss Club (Admin) ---- */
