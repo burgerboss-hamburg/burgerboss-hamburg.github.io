@@ -1401,7 +1401,7 @@ const apOn=()=>{try{return +localStorage.getItem(AP_K)||0}catch(e){return 0}};
 let apDone=(()=>{try{return JSON.parse(localStorage.getItem(AP_D)||'[]')}catch(e){return []}})(),apQ=[],apBusy=false;
 function apToggle(){const on=apOn();try{if(on)localStorage.removeItem(AP_K);else localStorage.setItem(AP_K,String(Date.now()-60000))}catch(e){toast('Einstellung konnte nicht gespeichert werden',1);return}toast(on?'Auto-Druck AUS auf diesem Gerät':'Auto-Druck AN – neue Bestellungen werden auf diesem Gerät gedruckt');render()}
 const BONCSS=`@page{size:80mm auto;margin:0}html,body{margin:0;padding:0;background:#fff}
-#bonp{width:68mm;box-sizing:border-box;margin:0;padding:3mm 3mm 6mm 2mm;overflow-wrap:anywhere;word-break:break-word;font:800 13px/1.35 Arial,Helvetica,sans-serif;color:#000;-webkit-text-stroke:.3px #000;text-rendering:geometricPrecision;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#bonp{width:68mm;box-sizing:border-box;margin:0 auto;padding:3mm 3mm 6mm 3mm;overflow-wrap:anywhere;word-break:break-word;font:800 13px/1.35 Arial,Helvetica,sans-serif;color:#000;-webkit-text-stroke:.3px #000;text-rendering:geometricPrecision;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #bonp *{color:#000!important;opacity:1!important}
 .c{text-align:center}.bl{display:flex;justify-content:space-between;gap:6px}
 hr{border:0;border-top:2px dashed #000;margin:7px 0}
