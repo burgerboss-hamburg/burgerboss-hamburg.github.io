@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://burgerboss-hamburg.github.io/sitemap.xml
