@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /druck/
 
 Sitemap: https://burgerboss-hamburg.github.io/sitemap.xml
