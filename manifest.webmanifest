@@ -1,0 +1,21 @@
+{
+  "name": "Burger Boss Hamburg",
+  "short_name": "Burger Boss",
+  "description": "Halal Smash Burger in Hamburg-Barmbek – online bestellen, abholen oder liefern lassen.",
+  "start_url": "/?app=1#home",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf8fc",
+  "theme_color": "#7b2d9e",
+  "lang": "de",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Speisekarte", "url": "/#menu" },
+    { "name": "Mein Konto", "url": "/#konto" }
+  ]
+}
