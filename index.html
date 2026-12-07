@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* Immer neueste Version: bei jedem Hochladen V hier UND in version.json gleich setzen */(function(){var V='20261207-205645';try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===V)return;var k='bbUpd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}})();</script>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* Immer neueste Version: bei jedem Hochladen V hier UND in version.json gleich setzen */(function(){var V='20261207-210544';try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===V)return;var k='bbUpd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}})();</script>
+<script>/* Glas-Design Vorschau: ?glass=1 an, ?glass=0 aus */(function(){try{var u=new URL(location.href),q=u.searchParams.get('glass');if(q==='1')localStorage.setItem('bbGl','1');if(q==='0')localStorage.removeItem('bbGl');if(q!==null){u.searchParams.delete('glass');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}if(localStorage.getItem('bbGl')==='1'){document.documentElement.classList.add('gl');if(localStorage.getItem('bbNight')==='1')document.documentElement.classList.add('night')}}catch(e){}})();</script>
 <title>Burger Boss Hamburg – Halal Smash Burger in Barmbek | Online bestellen</title>
 <meta name="description" content="Burger Boss in Hamburg-Barmbek: 100 % Halal Smash Burger, Crispy Chicken und Veggie Burger in der Fuhlsbüttler Straße 110. Online bestellen und abholen, am Tisch per QR-Code bestellen oder Tisch reservieren.">
 <link rel="canonical" href="https://burgerboss-hamburg.github.io/">
@@ -728,6 +729,153 @@ body:not(.adm-pg) .mi .add,body:not(.adm-pg) .mi.np .add{grid-column:2;grid-row:
 body:not(.adm-pg) .mi .add:disabled{background:var(--surface3);box-shadow:none;color:var(--muted)}
 body:not(.adm-pg) .mi.off{opacity:.6}
 @media(max-width:380px){body:not(.adm-pg) .mi,body:not(.adm-pg) .mi.np{grid-template-columns:88px minmax(0,1fr)}body:not(.adm-pg) .mi .ph{width:88px;height:88px}}
+</style>
+<style id="gls">/* ===== Glas-Design (Vorschau: ?glass=1) – nur aktiv mit html.gl ===== */
+html.gl body:not(.adm-pg){--gs:rgba(255,255,255,.58);--gs2:rgba(255,255,255,.72);--gb:rgba(255,255,255,.78);--gsh:0 10px 36px rgba(84,28,120,.13),inset 0 1px 0 rgba(255,255,255,.9);--gblur:saturate(180%) blur(22px);--gtx:#22142b;background:transparent}
+html.gl{background:#f6f0fa}
+html.gl body:not(.adm-pg){min-height:100svh}
+/* Hintergrund: weiche Neon-Wolken */
+#glbg{display:none}
+html.gl #glbg{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#fbf7fd 0%,#f3ebf8 100%)}
+#glbg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+#glbg i:nth-child(1){width:62vmax;height:62vmax;left:-22vmax;top:-18vmax;background:radial-gradient(circle,#b56cf0 0%,rgba(181,108,240,0) 70%);animation:gld1 26s ease-in-out infinite alternate}
+#glbg i:nth-child(2){width:56vmax;height:56vmax;right:-24vmax;top:18vh;background:radial-gradient(circle,#ff5d8f 0%,rgba(255,93,143,0) 70%);opacity:.42;animation:gld2 30s ease-in-out infinite alternate}
+#glbg i:nth-child(3){width:50vmax;height:50vmax;left:-10vmax;bottom:-26vmax;background:radial-gradient(circle,#7b3fe4 0%,rgba(123,63,228,0) 70%);opacity:.38;animation:gld3 34s ease-in-out infinite alternate}
+#glbg i:nth-child(4){width:30vmax;height:30vmax;right:8vmax;bottom:6vh;background:radial-gradient(circle,#ffb36b 0%,rgba(255,179,107,0) 70%);opacity:.25;animation:gld1 38s ease-in-out infinite alternate-reverse}
+@keyframes gld1{to{transform:translate(12vmax,10vmax) scale(1.12)}}
+@keyframes gld2{to{transform:translate(-14vmax,8vmax) scale(.9)}}
+@keyframes gld3{to{transform:translate(10vmax,-12vmax) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#glbg i{animation:none!important}}
+/* Kopfzeile: schwebende Glas-Kapsel */
+html.gl body:not(.adm-pg) .bar{top:calc(8px + env(safe-area-inset-top,0px));margin:calc(8px + env(safe-area-inset-top,0px)) 10px 0;padding:8px 8px 8px 16px;border-radius:24px;background:var(--gs);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb);box-shadow:var(--gsh)}
+html.gl body:not(.adm-pg) .bar.hide{transform:translateY(calc(-100% - 30px))}
+html.gl body:not(.adm-pg) .bar .hchat,html.gl body:not(.adm-pg) .bar .cartb,html.gl body:not(.adm-pg) .bar .mb{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(84,28,120,.08)}
+@media(max-width:899px){html.gl body:not(.adm-pg) .bar .cartb{display:none}}
+html.gl body:not(.adm-pg) .mh{top:84px;background:rgba(250,245,252,.62);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb);border-radius:22px;padding:10px;margin-inline:-6px;box-shadow:0 8px 24px rgba(84,28,120,.08)}
+html.gl body.barhid:not(.adm-pg) .mh{top:calc(8px + env(safe-area-inset-top,0px))}
+/* Flächen */
+html.gl body:not(.adm-pg) .panel,html.gl body:not(.adm-pg) .okp,html.gl body:not(.adm-pg) .card,html.gl body:not(.adm-pg) .mi,html.gl body:not(.adm-pg) .vc,html.gl body:not(.adm-pg) .tban,html.gl body:not(.adm-pg) .ptsbox{background:var(--gs2);border:1px solid var(--gb);box-shadow:var(--gsh)}
+html.gl body:not(.adm-pg) .panel{border-radius:26px}
+html.gl body:not(.adm-pg) .mi{border-radius:22px}
+html.gl body:not(.adm-pg) .mi .ph{border-radius:16px}
+html.gl body:not(.adm-pg) .srch,html.gl body:not(.adm-pg) .chips a,html.gl body:not(.adm-pg) input,html.gl body:not(.adm-pg) select,html.gl body:not(.adm-pg) textarea{background-color:rgba(255,255,255,.66);border-color:rgba(255,255,255,.9)}
+html.gl body:not(.adm-pg) .f input,html.gl body:not(.adm-pg) .f select,html.gl body:not(.adm-pg) .f textarea{border:1px solid rgba(123,45,158,.16);box-shadow:inset 0 1px 2px rgba(84,28,120,.05)}
+html.gl body:not(.adm-pg) .chips a{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.gl body:not(.adm-pg) .b.ghost,html.gl body:not(.adm-pg) .b.alt,html.gl body:not(.adm-pg) .b.lt{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(84,28,120,.08)}
+html.gl body:not(.adm-pg) .hbg:after{background:linear-gradient(180deg,rgba(246,240,250,0) 40%,rgba(246,240,250,.6) 92%,rgba(246,240,250,.85) 100%)}
+html.gl body:not(.adm-pg) .ft{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--gb);padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+/* Glanz über Haupt-Knöpfen */
+html.gl body:not(.adm-pg) .b:not(.ghost):not(.alt):not(.lt){position:relative;overflow:hidden;isolation:isolate}
+html.gl body:not(.adm-pg) .b:not(.ghost):not(.alt):not(.lt)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);animation:glsh 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes glsh{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){html.gl body:not(.adm-pg) .b::after{animation:none!important;display:none}}
+/* Warenkorb-Leiste über der Tab-Leiste */
+html.gl body:not(.adm-pg) .cbar{bottom:calc(env(safe-area-inset-bottom,0px) + 92px);background:linear-gradient(100deg,rgba(110,42,153,.88),rgba(161,42,134,.86) 50%,rgba(217,38,79,.88));-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(123,45,158,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+@media(min-width:900px){html.gl body:not(.adm-pg) .cbar{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}}
+html.gl body:not(.adm-pg) .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 166px);background:rgba(34,20,43,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18)}
+html.gl #ckn{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)!important;background:var(--gs2)!important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb)!important;border-radius:22px!important}
+html.gl body:not(.adm-pg) #mdlg{background:rgba(34,20,43,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.gl body:not(.adm-pg) #mdlg .mbox{background:rgba(255,255,255,.78);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb);border-radius:28px;box-shadow:0 30px 80px rgba(60,16,90,.3)}
+@media(max-width:600px){html.gl body:not(.adm-pg) #mdlg{padding:0;display:flex;align-items:flex-end}html.gl body:not(.adm-pg) #mdlg .mbox{margin:auto 0 0;width:100%;max-width:none;border-radius:30px 30px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));animation:glup .38s cubic-bezier(.2,.9,.3,1.15)}}
+@keyframes glup{from{transform:translateY(100%)}to{transform:none}}
+
+/* ===== Tab-Leiste unten ===== */
+#gtab{display:none}
+html.gl body:not(.adm-pg) #gtab{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:85;max-width:520px;margin:0 auto;height:68px;padding:0 6px;align-items:center;justify-content:space-around;border-radius:28px;background:var(--gs);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb);box-shadow:0 14px 44px rgba(84,28,120,.2),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:900px){html.gl body:not(.adm-pg) #gtab{display:none}}
+html.gl body.gtab-off #gtab{transform:translateY(140%)}
+#gtab a{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;color:#6c5f75;text-decoration:none;font:700 10.5px/1 var(--f-sans);letter-spacing:.01em;-webkit-tap-highlight-color:transparent;transition:color .25s}
+#gtab a svg{width:23px;height:23px;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#gtab a.on{color:#7b2d9e}
+#gtab a.on svg{transform:translateY(-1px) scale(1.08)}
+#gtab a:active svg{transform:scale(.86)}
+#gtab .gind{position:absolute;z-index:0;top:6px;height:56px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(123,45,158,.16),inset 0 1px 0 #fff;transition:left .5s cubic-bezier(.34,1.45,.5,1),width .5s cubic-bezier(.34,1.45,.5,1),opacity .3s;opacity:0}
+#gtab a.gcart{flex:0 0 74px}
+#gtab a.gcart .gc{position:relative;width:58px;height:58px;margin-top:-30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#6e2a99,#a12a86 50%,#d9264f);box-shadow:0 12px 28px rgba(161,42,134,.45),0 0 0 5px rgba(255,255,255,.6),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#gtab a.gcart .gc svg{width:26px;height:26px}
+#gtab a.gcart.on{color:#7b2d9e}
+#gtab a.gcart:active .gc{transform:scale(.9)}
+#gtab .gn{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:#b4256f;font:800 12px/22px var(--f-sans);text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+#gtab .gn[hidden]{display:none}
+#gtab .gn.bump,#gtab .gc.bump{animation:glbump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes glbump{35%{transform:scale(1.25)}}
+.glfly{position:fixed;z-index:200;width:22px;height:22px;border-radius:50%;pointer-events:none;background:linear-gradient(135deg,#a12a86,#d9264f);box-shadow:0 0 18px rgba(217,38,79,.7)}
+
+/* ===== Seitenmenü als Glas-Panel ===== */
+#gov{display:none}
+html.gl body:not(.adm-pg) #gov{display:block;position:fixed;inset:0;z-index:89;background:rgba(34,20,43,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+html.gl body:not(.adm-pg) #gov.op{opacity:1;pointer-events:auto}
+html.gl body:not(.adm-pg) #dw{inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px)) auto;width:min(340px,calc(100vw - 20px));border-radius:30px;padding:18px 16px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);border:1px solid var(--gb);box-shadow:0 30px 80px rgba(60,16,90,.28),inset 0 1px 0 #fff;transform:translateX(calc(100% + 24px)) scale(.96);transform-origin:right center;transition:transform .5s cubic-bezier(.2,.9,.25,1.05),visibility .5s;overflow-y:auto;overscroll-behavior:contain}
+html.gl body:not(.adm-pg) #dw.op{transform:none}
+html.gl body:not(.adm-pg) #dw .dh{margin:2px 2px 14px}
+html.gl body:not(.adm-pg) #dw .dh .mb{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.95)}
+html.gl body:not(.adm-pg) #dw .dl{border:0;display:block}
+html.gl body:not(.adm-pg) #dw .dl a{font:600 1rem/1.2 var(--f-sans);padding:11px 12px;border:1px solid transparent;border-radius:16px;margin:2px 0;display:flex;gap:12px;align-items:center;justify-content:flex-start;color:var(--gtx);transition:background .2s,border-color .2s,transform .2s}
+html.gl body:not(.adm-pg) #dw .dl a:after{content:none}
+html.gl body:not(.adm-pg) #dw .dl a svg{width:21px;height:21px;flex:none;color:#7b2d9e}
+html.gl body:not(.adm-pg) #dw .dl a:active{transform:scale(.98)}
+html.gl body:not(.adm-pg) #dw .dl a.on{background:rgba(255,255,255,.85);border-color:#fff;box-shadow:0 6px 18px rgba(123,45,158,.14);color:#7b2d9e}
+html.gl body:not(.adm-pg) #dw .dl .gbd{margin-left:auto;min-width:24px;height:24px;padding:0 8px;border-radius:12px;font:800 12px/24px var(--f-sans);text-align:center;background:linear-gradient(100deg,#6e2a99,#d9264f);color:#fff}
+html.gl body:not(.adm-pg) #dw .dl .gbd.lt{background:rgba(123,45,158,.1);color:#7b2d9e}
+html.gl body:not(.adm-pg) #dw .gsec{font:800 11px/1 var(--f-sans);letter-spacing:.14em;color:#9a8aa6;margin:16px 12px 6px;text-transform:uppercase}
+html.gl body:not(.adm-pg) #dw .gsw{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:16px;border:0;background:none;font:600 1rem/1.2 var(--f-sans);color:var(--gtx);cursor:pointer;text-align:left}
+html.gl body:not(.adm-pg) #dw .gsw svg{width:21px;height:21px;color:#7b2d9e;flex:none}
+html.gl body:not(.adm-pg) #dw .gsw .tg{margin-left:auto;width:46px;height:26px;border-radius:13px;background:rgba(34,20,43,.15);position:relative;transition:background .3s}
+html.gl body:not(.adm-pg) #dw .gsw .tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+html.gl.night body:not(.adm-pg) #dw .gsw .tg{background:linear-gradient(100deg,#8b3fd1,#e0245e)}
+html.gl.night body:not(.adm-pg) #dw .gsw .tg:after{transform:translateX(20px)}
+html.gl body:not(.adm-pg) #dw .gusr{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid #fff;text-decoration:none;color:var(--gtx);box-shadow:0 6px 18px rgba(123,45,158,.1)}
+html.gl body:not(.adm-pg) #dw .gav{position:relative;width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 1.1rem/1 var(--f-sans);color:#fff;background:linear-gradient(135deg,#6e2a99,#d9264f);box-shadow:0 6px 16px rgba(161,42,134,.35)}
+html.gl body:not(.adm-pg) #dw .gav.on:after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+html.gl body:not(.adm-pg) #dw .gusr b{display:block;font-size:.95rem}
+html.gl body:not(.adm-pg) #dw .gusr small{display:block;color:#7d6e88;font-size:.8rem;margin-top:2px}
+html.gl body:not(.adm-pg) #dw .gusr .ch{margin-left:auto;color:#9a8aa6}
+html.gl body:not(.adm-pg) #dw .gsoc{display:flex;gap:8px;margin-top:12px}
+html.gl body:not(.adm-pg) #dw .gsoc a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid #fff;text-decoration:none;font:700 .8rem/1 var(--f-sans);color:#7b2d9e}
+html.gl body:not(.adm-pg) #dw .gsoc svg{width:18px;height:18px}
+html.gl body:not(.adm-pg) #dw .df{margin-top:14px;font-size:.8rem;opacity:.8}
+
+/* ===== Punkte-Ring ===== */
+.glring{display:flex;align-items:center;gap:18px;margin-top:10px}
+.glring svg{width:118px;height:118px;flex:none;transform:rotate(-90deg);overflow:visible}
+.glring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.glring .bgc{stroke:rgba(123,45,158,.12)}
+.glring .fgc{stroke:url(#glgr);filter:drop-shadow(0 0 8px rgba(217,38,79,.45));transition:stroke-dashoffset 1.4s cubic-bezier(.2,.9,.3,1)}
+.glring .rv{position:relative;width:118px;height:118px;flex:none}
+.glring .rv span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 1.9rem/1 var(--f-serif);color:var(--gold)}
+.glring .rv small{font:700 .7rem/1.4 var(--f-sans);color:var(--muted);letter-spacing:.06em}
+
+/* ===== Nachtmodus ===== */
+html.gl.night{background:#0d0715;color-scheme:dark}
+html.gl.night #glbg{background:linear-gradient(180deg,#110920 0%,#0b0612 100%)}
+html.gl.night #glbg i{opacity:.5}
+html.gl.night #glbg i:nth-child(2){opacity:.38}
+html.gl.night #glbg i:nth-child(4){opacity:.12}
+html.gl.night body:not(.adm-pg){--bg:#0f0818;--surface:#1a0f27;--surface2:rgba(255,255,255,.06);--surface3:rgba(255,255,255,.1);--ink:#f6effb;--muted:#bba9cc;--gold:#c58cff;--gold2:#ff6f9e;--line:rgba(197,140,255,.24);--line2:rgba(255,255,255,.12);--gs:rgba(28,16,42,.55);--gs2:rgba(30,17,46,.62);--gb:rgba(255,255,255,.12);--gsh:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);--gtx:#f6effb;color-scheme:dark;color:var(--ink)}
+html.gl.night body:not(.adm-pg) ::selection{background:#c58cff;color:#120a1c}
+html.gl.night body:not(.adm-pg) .bar .hchat,html.gl.night body:not(.adm-pg) .bar .cartb,html.gl.night body:not(.adm-pg) .bar .mb,html.gl.night body:not(.adm-pg) .b.ghost,html.gl.night body:not(.adm-pg) .b.alt,html.gl.night body:not(.adm-pg) .b.lt,html.gl.night body:not(.adm-pg) .srch,html.gl.night body:not(.adm-pg) .chips a,html.gl.night body:not(.adm-pg) input,html.gl.night body:not(.adm-pg) select,html.gl.night body:not(.adm-pg) textarea{background-color:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:var(--ink)}
+html.gl.night body:not(.adm-pg) select option{background:#1a0f27}
+html.gl.night body:not(.adm-pg) .mh{background:rgba(18,10,28,.6)}
+html.gl.night body:not(.adm-pg) .mi .phx{background:linear-gradient(135deg,rgba(123,45,158,.25),rgba(217,38,79,.18))}
+html.gl.night body:not(.adm-pg) .hbg:after{background:linear-gradient(180deg,rgba(15,8,24,0) 40%,rgba(15,8,24,.6) 92%,rgba(15,8,24,.85) 100%)}
+html.gl.night body:not(.adm-pg) .hglow{opacity:.7}
+html.gl.night body:not(.adm-pg) .ft{background:rgba(15,8,24,.45)}
+html.gl.night body:not(.adm-pg) .vc{color:var(--ink)}
+html.gl.night body:not(.adm-pg) #mdlg .mbox{background:rgba(26,15,40,.82)}
+html.gl.night body:not(.adm-pg) #mdlg .mo.on{background:rgba(197,140,255,.12)}
+html.gl.night body:not(.adm-pg) #dw{background:rgba(22,12,34,.7)}
+html.gl.night body:not(.adm-pg) #dw .dl a.on,html.gl.night body:not(.adm-pg) #dw .gusr,html.gl.night body:not(.adm-pg) #dw .gsoc a,html.gl.night body:not(.adm-pg) #dw .dh .mb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--ink)}
+html.gl.night body:not(.adm-pg) #dw .dl a svg,html.gl.night body:not(.adm-pg) #dw .gsw svg,html.gl.night body:not(.adm-pg) #dw .gsoc a{color:#c58cff}
+html.gl.night body:not(.adm-pg) #dw .gusr small{color:#a895b8}
+html.gl.night body:not(.adm-pg) #gtab{box-shadow:0 14px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+html.gl.night #gtab a{color:#a895b8}
+html.gl.night #gtab a.on,html.gl.night #gtab a.gcart.on{color:#e2c2ff}
+html.gl.night #gtab .gind{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
+html.gl.night #gtab a.gcart .gc{box-shadow:0 12px 28px rgba(224,36,94,.45),0 0 0 5px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.35)}
+html.gl.night #ckn{color:var(--ink)!important}
+html.gl.night body:not(.adm-pg) .toast{background:rgba(255,255,255,.14)}
+html.gl.night .glring .bgc{stroke:rgba(255,255,255,.1)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.gl body:not(.adm-pg){--gs:rgba(255,255,255,.94);--gs2:rgba(255,255,255,.94)}html.gl.night body:not(.adm-pg){--gs:rgba(24,14,36,.96);--gs2:rgba(28,16,42,.96)}html.gl body:not(.adm-pg) #dw{background:rgba(255,255,255,.97)}}
 </style>
 </head><body>
 <a class="skip" href="#" onclick="event.preventDefault();document.querySelector('main').focus()">Zum Inhalt springen</a>
@@ -1794,5 +1942,77 @@ window.FB={ok:true,
 dispatchEvent(new Event('fbready'));
 }).catch(e=>{console.info('Offline-Modus: Firebase nicht erreichbar');window.FBfail=1;dispatchEvent(new Event('fbfail'))});
 
+</script>
+<script>/* ===== Glas-Design: Tab-Leiste, Seitenmenü, Nachtmodus, Effekte (nur mit html.gl) ===== */
+(function(){
+const H=document.documentElement;if(!H.classList.contains('gl'))return;
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+ home:ic('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
+ menu:ic('<path d="M4 10.5h16a8 8 0 0 0-16 0zM3 14.5h18M5 18h14a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18z"/>'),
+ bag:ic('<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8zM9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+ star:ic('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+ user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+ cal:ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>'),
+ rev:ic('<path d="M4 5h16v11H9l-5 4z"/><path d="m12 8 .9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/>'),
+ order:ic('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+ moon:ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+ ig:ic('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>'),
+ pin:ic('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+ tel:ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+ chev:ic('<path d="m9 6 6 6-6 6"/>')
+};
+// Hintergrund + Tab-Leiste + Overlay einfügen
+const bg=document.createElement('div');bg.id='glbg';bg.setAttribute('aria-hidden','true');bg.innerHTML='<i></i><i></i><i></i><i></i>';document.body.prepend(bg);
+const ov=document.createElement('div');ov.id='gov';ov.onclick=()=>nav(0);document.body.appendChild(ov);
+const T=document.createElement('nav');T.id='gtab';T.setAttribute('aria-label','Schnellnavigation');
+T.innerHTML=`<span class="gind" aria-hidden="true"></span>
+<a href="#home" data-r="home">${I.home}<span>Start</span></a>
+<a href="#menu" data-r="menu">${I.menu}<span>Speisekarte</span></a>
+<a href="#order" data-r="order" class="gcart" aria-label="Warenkorb"><span class="gc">${I.bag}<b class="gn" hidden>0</b></span></a>
+<a href="#punkte" data-r="punkte">${I.star}<span>Boss Club</span></a>
+<a href="#konto" data-r="konto">${I.user}<span>Konto</span></a>`;
+document.body.appendChild(T);
+T.querySelector('.gcart').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(cartN()?coHash():'menu')});
+const RM={home:'home',menu:'menu',order:'order',bestellen:'order',punkte:'punkte',konto:'konto'};
+function tabSync(){const r=RM[route()]||'',ind=T.querySelector('.gind');let on=null;
+ T.querySelectorAll('a').forEach(a=>{const m=a.dataset.r===r;a.classList.toggle('on',m);if(m)on=a;m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(on&&!on.classList.contains('gcart')){ind.style.left=(on.offsetLeft+4)+'px';ind.style.width=(on.offsetWidth-8)+'px';ind.style.opacity=1}else ind.style.opacity=0;
+ document.body.classList.toggle('gtab-off',['admin','pager'].includes(route()));
+ const n=cartN(),b=T.querySelector('.gn');if(b.textContent!==String(n)){b.textContent=n;b.hidden=!n;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}}
+addEventListener('resize',()=>tabSync());
+// Seitenmenü
+const L=(h,ico,t,bd)=>`<a href="#${h}" onclick="nav(0)" class="${route()===h?'on':''}">${ico}<span>${t}</span>${bd||''}</a>`;
+function drawer(){const dl=document.querySelector('#dw .dl');if(!dl)return;const n=cartN(),me=acc&&acc.me,pts=kData&&kData.pts!=null?kData.pts:null;
+ dl.innerHTML=`<p class="gsec">Bestellen</p>${L('home',I.home,'Start')}${L('menu',I.menu,'Speisekarte')}${L('bestellen',I.order,'Bestellen',n?`<span class="gbd">${n}</span>`:'')}${L('res',I.cal,'Tisch reservieren')}
+ <p class="gsec">Boss Club</p>${L('punkte',I.star,'Boss Club',pts!=null?`<span class="gbd lt">${pts} P</span>`:'')}${L('konto',I.user,'Mein Konto')}${L('rev',I.rev,'Bewertungen')}
+ <p class="gsec">Ansicht</p><button type="button" class="gsw" onclick="glNight()" aria-pressed="${H.classList.contains('night')}">${I.moon}<span>Nachtmodus</span><span class="tg" aria-hidden="true"></span></button>
+ <a class="gusr" href="#konto" onclick="nav(0)"><span class="gav ${me?'on':''}">${me?esc((me.name||me.e||'?').trim().charAt(0).toUpperCase()):I.user}</span><span><b>${me?esc(me.name||'Mein Konto'):'Anmelden'}</b><small>${me?esc(me.e||''):'Bestellungen & Punkte sehen'}</small></span><span class="ch">${I.chev}</span></a>
+ <div class="gsoc">${S.c.ig?`<a href="https://www.instagram.com/${esc(S.c.ig)}" target="_blank" rel="noopener">${I.ig}Instagram</a>`:''}<a href="${mapsHref()}" target="_blank" rel="noopener">${I.pin}Route</a><a href="${telHref(S.c.tel)}">${I.tel}Anrufen</a></div>`}
+// Nachtmodus
+window.glNight=function(){const on=!H.classList.contains('night');H.classList.toggle('night',on);try{on?localStorage.setItem('bbNight','1'):localStorage.removeItem('bbNight')}catch(e){}
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=on?'#0f0818':'#ffffff';drawer()};
+if(H.classList.contains('night')){const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0f0818'}
+// Punkte als leuchtender Ring
+function ring(){if(!['konto','punkte'].includes(route()))return;const el=document.querySelector('main .ptsres');if(!el||el.dataset.gl)return;
+ const p=parseInt(el.textContent,10);if(!(p>=0))return;const need=+S.pts.need||100,f=Math.min(1,p/need),C=2*Math.PI*52;
+ el.dataset.gl=1;const w=document.createElement('div');w.className='glring';
+ w.innerHTML=`<div class="rv"><svg viewBox="0 0 118 118"><defs><linearGradient id="glgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2d9e"/><stop offset=".55" stop-color="#b4256f"/><stop offset="1" stop-color="#ff4f7b"/></linearGradient></defs><circle class="bgc" cx="59" cy="59" r="52"/><circle class="fgc" cx="59" cy="59" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span>${p}<small>PUNKTE</small></span></div><p class="note" style="margin:0">${p>=need?`🎉 Du hast ${need} Punkte – ${eur(+S.pts.eur)} Rabatt wartet auf dich!`:`Noch <b>${need-p}</b> Punkte bis ${eur(+S.pts.eur)} Rabatt.`}</p>`;
+ const nx=el.nextElementSibling;if(nx&&nx.classList.contains('note'))nx.remove();el.replaceWith(w);requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=w.querySelector('.fgc');if(c)c.style.strokeDashoffset=C*(1-f)}))}
+// Flug-Animation in den Warenkorb
+let pre=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.add,[onclick*="addItem"],.mgo');if(!b||!T.offsetParent)return;const r=b.getBoundingClientRect();pre={n:cartN(),x:r.left+r.width/2,y:r.top+r.height/2};
+ setTimeout(()=>{if(!pre||cartN()<=pre.n){pre=null;return}const t=T.querySelector('.gc').getBoundingClientRect(),d=document.createElement('div');d.className='glfly';d.style.left=(pre.x-11)+'px';d.style.top=(pre.y-11)+'px';document.body.appendChild(d);
+  const dx=t.left+t.width/2-pre.x,dy=t.top+t.height/2-pre.y;pre=null;try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!d.animate){d.remove();return}
+  d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-90}px) scale(1.2)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:.6}],{duration:720,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{d.remove();const g=T.querySelector('.gc');g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}},40)},true);
+// In bestehende Funktionen einhängen
+const _r=render;render=function(){const x=_r.apply(this,arguments);try{tabSync();ring();if(document.querySelector('#dw.op'))drawer()}catch(e){console.warn(e)}return x};
+const _u=updCart;updCart=function(){const x=_u.apply(this,arguments);try{tabSync()}catch(e){}return x};
+const _n=nav;nav=function(o){if(o)try{drawer()}catch(e){}ov.classList.toggle('op',!!o);return _n.apply(this,arguments)};
+const _k=kApi;kApi=function(){return _k.apply(this,arguments).then(j=>{setTimeout(()=>{try{ring()}catch(e){}},0);return j})};
+const mo=new MutationObserver(()=>{try{ring()}catch(e){}});mo.observe(document.querySelector('main'),{childList:true});
+setTimeout(tabSync,0);
+})();
 </script>
 </body></html>
