@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* Immer neueste Version: bei jedem Hochladen V hier UND in version.json gleich setzen */(function(){var V='20261207-211804';try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===V)return;var k='bbUpd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}})();</script>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* Immer neueste Version: bei jedem Hochladen V hier UND in version.json gleich setzen */(function(){var V='20261207-212839';try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===V)return;var k='bbUpd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}})();</script>
 <script>/* Glas-Design Vorschau: ?glass=1 an, ?glass=0 aus */(function(){try{var u=new URL(location.href),q=u.searchParams.get('glass');if(q==='1')localStorage.setItem('bbGl','1');if(q==='0')localStorage.removeItem('bbGl');if(q!==null){u.searchParams.delete('glass');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}if(localStorage.getItem('bbGl')==='1'){document.documentElement.classList.add('gl');if(localStorage.getItem('bbNight')==='1')document.documentElement.classList.add('night')}}catch(e){}})();</script>
 <title>Burger Boss Hamburg – Halal Smash Burger in Barmbek | Online bestellen</title>
 <meta name="description" content="Burger Boss in Hamburg-Barmbek: 100 % Halal Smash Burger, Crispy Chicken und Veggie Burger in der Fuhlsbüttler Straße 110. Online bestellen und abholen, am Tisch per QR-Code bestellen oder Tisch reservieren.">
@@ -731,13 +731,13 @@ body:not(.adm-pg) .mi.off{opacity:.6}
 @media(max-width:380px){body:not(.adm-pg) .mi,body:not(.adm-pg) .mi.np{grid-template-columns:88px minmax(0,1fr)}body:not(.adm-pg) .mi .ph{width:88px;height:88px}}
 </style>
 <style id="gls">/* ===== Glas-Design (Vorschau: ?glass=1) – nur aktiv mit html.gl ===== */
-html.gl body:not(.adm-pg){--gs:rgba(255,255,255,.58);--gs2:rgba(255,255,255,.72);--gb:rgba(255,255,255,.78);--gsh:0 10px 36px rgba(84,28,120,.13),inset 0 1px 0 rgba(255,255,255,.9);--gblur:saturate(180%) blur(22px);--gtx:#22142b;background:transparent}
+html.gl body:not(.adm-pg){--gs:rgba(255,255,255,.58);--gs2:rgba(255,255,255,.72);--gb:rgba(255,255,255,.78);--gsh:0 6px 20px rgba(84,28,120,.10),inset 0 1px 0 rgba(255,255,255,.9);--gblur:saturate(160%) blur(14px);--gtx:#22142b;background:transparent}
 html.gl{background:#f6f0fa}
 html.gl body:not(.adm-pg){min-height:100svh}
 /* Hintergrund: weiche Neon-Wolken */
 #glbg{display:none}
 html.gl #glbg{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#fbf7fd 0%,#f3ebf8 100%)}
-#glbg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+#glbg i{position:absolute;border-radius:50%;opacity:.55;transform:translateZ(0)}
 #glbg i:nth-child(1){width:62vmax;height:62vmax;left:-22vmax;top:-18vmax;background:radial-gradient(circle,#b56cf0 0%,rgba(181,108,240,0) 70%);animation:gld1 26s ease-in-out infinite alternate}
 #glbg i:nth-child(2){width:56vmax;height:56vmax;right:-24vmax;top:18vh;background:radial-gradient(circle,#ff5d8f 0%,rgba(255,93,143,0) 70%);opacity:.42;animation:gld2 30s ease-in-out infinite alternate}
 #glbg i:nth-child(3){width:50vmax;height:50vmax;left:-10vmax;bottom:-26vmax;background:radial-gradient(circle,#7b3fe4 0%,rgba(123,63,228,0) 70%);opacity:.38;animation:gld3 34s ease-in-out infinite alternate}
@@ -745,13 +745,13 @@ html.gl #glbg{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;po
 @keyframes gld1{to{transform:translate(12vmax,10vmax) scale(1.12)}}
 @keyframes gld2{to{transform:translate(-14vmax,8vmax) scale(.9)}}
 @keyframes gld3{to{transform:translate(10vmax,-12vmax) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){#glbg i{animation:none!important}}
+@media (prefers-reduced-motion:reduce),(pointer:coarse),(max-width:899px){#glbg i{animation:none!important}}
 /* Kopfzeile: schwebende Glas-Kapsel */
 html.gl body:not(.adm-pg) .bar{top:calc(8px + env(safe-area-inset-top,0px));margin:calc(8px + env(safe-area-inset-top,0px)) 10px 0;padding:8px 8px 8px 16px;border-radius:24px;background:var(--gs);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb);box-shadow:var(--gsh)}
 html.gl body:not(.adm-pg) .bar.hide{transform:translateY(calc(-100% - 30px))}
 html.gl body:not(.adm-pg) .bar .hchat,html.gl body:not(.adm-pg) .bar .cartb,html.gl body:not(.adm-pg) .bar .mb{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(84,28,120,.08)}
 @media(max-width:899px){html.gl body:not(.adm-pg) .bar .cartb{display:none}}
-html.gl body:not(.adm-pg) .mh{top:84px;background:rgba(250,245,252,.62);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb);border-radius:22px;padding:10px;margin-inline:-6px;box-shadow:0 8px 24px rgba(84,28,120,.08)}
+html.gl body:not(.adm-pg) .mh{top:84px;background:rgba(250,245,252,.94);border:1px solid var(--gb);border-radius:22px;padding:10px;margin-inline:-6px;box-shadow:0 8px 24px rgba(84,28,120,.08)}
 html.gl body.barhid:not(.adm-pg) .mh{top:calc(8px + env(safe-area-inset-top,0px))}
 /* Flächen */
 html.gl body:not(.adm-pg) .panel,html.gl body:not(.adm-pg) .okp,html.gl body:not(.adm-pg) .card,html.gl body:not(.adm-pg) .mi,html.gl body:not(.adm-pg) .vc,html.gl body:not(.adm-pg) .tban,html.gl body:not(.adm-pg) .ptsbox{background:var(--gs2);border:1px solid var(--gb);box-shadow:var(--gsh)}
@@ -760,21 +760,21 @@ html.gl body:not(.adm-pg) .mi{border-radius:22px}
 html.gl body:not(.adm-pg) .mi .ph{border-radius:16px}
 html.gl body:not(.adm-pg) .srch,html.gl body:not(.adm-pg) .chips a,html.gl body:not(.adm-pg) input,html.gl body:not(.adm-pg) select,html.gl body:not(.adm-pg) textarea{background-color:rgba(255,255,255,.66);border-color:rgba(255,255,255,.9)}
 html.gl body:not(.adm-pg) .f input,html.gl body:not(.adm-pg) .f select,html.gl body:not(.adm-pg) .f textarea{border:1px solid rgba(123,45,158,.16);box-shadow:inset 0 1px 2px rgba(84,28,120,.05)}
-html.gl body:not(.adm-pg) .chips a{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
 html.gl body:not(.adm-pg) .b.ghost,html.gl body:not(.adm-pg) .b.alt,html.gl body:not(.adm-pg) .b.lt{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(84,28,120,.08)}
 html.gl body:not(.adm-pg) .hbg:after{background:linear-gradient(180deg,rgba(246,240,250,0) 40%,rgba(246,240,250,.6) 92%,rgba(246,240,250,.85) 100%)}
-html.gl body:not(.adm-pg) .ft{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--gb);padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html.gl body:not(.adm-pg) .ft{background:rgba(255,255,255,.55);border-top:1px solid var(--gb);padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 /* Glanz über Haupt-Knöpfen */
 html.gl body:not(.adm-pg) .b:not(.ghost):not(.alt):not(.lt){position:relative;overflow:hidden;isolation:isolate}
-html.gl body:not(.adm-pg) .b:not(.ghost):not(.alt):not(.lt)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);animation:glsh 4.8s ease-in-out infinite;pointer-events:none}
+html.gl body:not(.adm-pg) .b:not(.ghost):not(.alt):not(.lt)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);pointer-events:none}
 @keyframes glsh{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){html.gl body:not(.adm-pg) .b::after{animation:none!important;display:none}}
 /* Warenkorb-Leiste über der Tab-Leiste */
-html.gl body:not(.adm-pg) .cbar{bottom:calc(env(safe-area-inset-bottom,0px) + 92px);background:linear-gradient(100deg,rgba(110,42,153,.88),rgba(161,42,134,.86) 50%,rgba(217,38,79,.88));-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(123,45,158,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+html.gl body:not(.adm-pg) .cbar{bottom:calc(env(safe-area-inset-bottom,0px) + 92px);background:linear-gradient(100deg,#6e2a99,#a12a86 50%,#d9264f);transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .25s;border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(123,45,158,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 @media(min-width:900px){html.gl body:not(.adm-pg) .cbar{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}}
-html.gl body:not(.adm-pg) .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 166px);background:rgba(34,20,43,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18)}
-html.gl #ckn{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)!important;background:var(--gs2)!important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb)!important;border-radius:22px!important}
-html.gl body:not(.adm-pg) #mdlg{background:rgba(34,20,43,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.gl body:not(.adm-pg) .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 166px);background:rgba(34,20,43,.94);border:1px solid rgba(255,255,255,.18)}
+html.gl #ckn{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)!important;background:rgba(255,255,255,.96)!important;border:1px solid var(--gb)!important;border-radius:22px!important}
+html.gl body:not(.adm-pg) #mdlg{background:rgba(34,20,43,.45)}
 html.gl body:not(.adm-pg) #mdlg .mbox{background:rgba(255,255,255,.78);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border:1px solid var(--gb);border-radius:28px;box-shadow:0 30px 80px rgba(60,16,90,.3)}
 @media(max-width:600px){html.gl body:not(.adm-pg) #mdlg{padding:0;display:flex;align-items:flex-end}html.gl body:not(.adm-pg) #mdlg .mbox{margin:auto 0 0;width:100%;max-width:none;border-radius:30px 30px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));animation:glup .38s cubic-bezier(.2,.9,.3,1.15)}}
 @keyframes glup{from{transform:translateY(100%)}to{transform:none}}
@@ -803,9 +803,9 @@ html.gl body.gtab-off #gtab{transform:translateY(140%)}
 
 /* ===== Seitenmenü als Glas-Panel ===== */
 #gov{display:none}
-html.gl body:not(.adm-pg) #gov{display:block;position:fixed;inset:0;z-index:89;background:rgba(34,20,43,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+html.gl body:not(.adm-pg) #gov{display:block;position:fixed;inset:0;z-index:89;background:rgba(34,20,43,.38);opacity:0;pointer-events:none;transition:opacity .35s}
 html.gl body:not(.adm-pg) #gov.op{opacity:1;pointer-events:auto}
-html.gl body:not(.adm-pg) #dw{inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px)) auto;width:min(340px,calc(100vw - 20px));border-radius:30px;padding:18px 16px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);border:1px solid var(--gb);box-shadow:0 30px 80px rgba(60,16,90,.28),inset 0 1px 0 #fff;transform:translateX(calc(100% + 24px)) scale(.96);transform-origin:right center;transition:transform .5s cubic-bezier(.2,.9,.25,1.05),visibility .5s;overflow-y:auto;overscroll-behavior:contain}
+html.gl body:not(.adm-pg) #dw{inset:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px)) auto;width:min(340px,calc(100vw - 20px));border-radius:30px;padding:18px 16px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border:1px solid var(--gb);box-shadow:0 30px 80px rgba(60,16,90,.28),inset 0 1px 0 #fff;transform:translateX(calc(100% + 24px)) scale(.96);transform-origin:right center;transition:transform .45s cubic-bezier(.2,.9,.25,1),visibility .45s;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;will-change:transform}
 html.gl body:not(.adm-pg) #dw.op{transform:none}
 html.gl body:not(.adm-pg) #dw .dh{margin:2px 2px 14px}
 html.gl body:not(.adm-pg) #dw .dh .mb{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.95)}
@@ -851,11 +851,11 @@ html.gl.night #glbg{background:linear-gradient(180deg,#110920 0%,#0b0612 100%)}
 html.gl.night #glbg i{opacity:.5}
 html.gl.night #glbg i:nth-child(2){opacity:.38}
 html.gl.night #glbg i:nth-child(4){opacity:.12}
-html.gl.night body:not(.adm-pg){--bg:#0f0818;--surface:#1a0f27;--surface2:rgba(255,255,255,.06);--surface3:rgba(255,255,255,.1);--ink:#f6effb;--muted:#bba9cc;--gold:#c58cff;--gold2:#ff6f9e;--line:rgba(197,140,255,.24);--line2:rgba(255,255,255,.12);--gs:rgba(28,16,42,.55);--gs2:rgba(30,17,46,.62);--gb:rgba(255,255,255,.12);--gsh:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);--gtx:#f6effb;color-scheme:dark;color:var(--ink)}
+html.gl.night body:not(.adm-pg){--bg:#0f0818;--surface:#1a0f27;--surface2:rgba(255,255,255,.06);--surface3:rgba(255,255,255,.1);--ink:#f6effb;--muted:#bba9cc;--gold:#c58cff;--gold2:#ff6f9e;--line:rgba(197,140,255,.24);--line2:rgba(255,255,255,.12);--gs:rgba(28,16,42,.55);--gs2:rgba(30,17,46,.62);--gb:rgba(255,255,255,.12);--gsh:0 6px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07);--gtx:#f6effb;color-scheme:dark;color:var(--ink)}
 html.gl.night body:not(.adm-pg) ::selection{background:#c58cff;color:#120a1c}
 html.gl.night body:not(.adm-pg) .bar .hchat,html.gl.night body:not(.adm-pg) .bar .cartb,html.gl.night body:not(.adm-pg) .bar .mb,html.gl.night body:not(.adm-pg) .b.ghost,html.gl.night body:not(.adm-pg) .b.alt,html.gl.night body:not(.adm-pg) .b.lt,html.gl.night body:not(.adm-pg) .srch,html.gl.night body:not(.adm-pg) .chips a,html.gl.night body:not(.adm-pg) input,html.gl.night body:not(.adm-pg) select,html.gl.night body:not(.adm-pg) textarea{background-color:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:var(--ink)}
 html.gl.night body:not(.adm-pg) select option{background:#1a0f27}
-html.gl.night body:not(.adm-pg) .mh{background:rgba(18,10,28,.6)}
+html.gl.night body:not(.adm-pg) .mh{background:rgba(20,11,31,.95)}
 html.gl.night body:not(.adm-pg) .mi .phx{background:linear-gradient(135deg,rgba(123,45,158,.25),rgba(217,38,79,.18))}
 html.gl.night body:not(.adm-pg) .hbg:after{background:linear-gradient(180deg,rgba(15,8,24,0) 40%,rgba(15,8,24,.6) 92%,rgba(15,8,24,.85) 100%)}
 html.gl.night body:not(.adm-pg) .hglow{opacity:.7}
@@ -873,25 +873,25 @@ html.gl.night #gtab a.on,html.gl.night #gtab a.gcart.on{color:#e2c2ff}
 html.gl.night #gtab .gind{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
 html.gl.night #gtab a.gcart .gc{box-shadow:0 12px 28px rgba(224,36,94,.45),0 0 0 5px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.35)}
 html.gl.night #ckn{color:var(--ink)!important}
-html.gl.night body:not(.adm-pg) .toast{background:rgba(255,255,255,.14)}
+html.gl.night body:not(.adm-pg) .toast{background:#2a1a3d}
 html.gl.night .glring .bgc{stroke:rgba(255,255,255,.1)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.gl body:not(.adm-pg){--gs:rgba(255,255,255,.94);--gs2:rgba(255,255,255,.94)}html.gl.night body:not(.adm-pg){--gs:rgba(24,14,36,.96);--gs2:rgba(28,16,42,.96)}html.gl body:not(.adm-pg) #dw{background:rgba(255,255,255,.97)}}
 /* ===== Animationen wie im Video – und mehr ===== */
 html.gl body:not(.adm-pg) #dw{isolation:isolate}
 #dw .gglow,#dw .gsp{display:none}
-html.gl body:not(.adm-pg) #dw .gglow{display:block;position:absolute;z-index:-1;width:230px;height:230px;right:-50px;top:30%;filter:blur(24px);opacity:.6;pointer-events:none;animation:glfloat 7s ease-in-out infinite alternate}
+html.gl body:not(.adm-pg) #dw .gglow{display:block;position:absolute;z-index:-1;width:170px;height:170px;right:-46px;bottom:90px;filter:blur(22px);opacity:.28;pointer-events:none}
 html.gl body:not(.adm-pg) #dw .gglow b{display:block;width:100%;height:100%;background:linear-gradient(135deg,#9a3fe0,#e0245e);-webkit-mask:var(--icn) center/contain no-repeat;mask:var(--icn) center/contain no-repeat;transform:rotate(-16deg)}
 @keyframes glfloat{to{transform:translate(-14px,-26px) scale(1.08)}}
 /* Einträge erscheinen nacheinander */
 html.gl body:not(.adm-pg) #dw .dl{position:relative}
 html.gl body:not(.adm-pg) #dw .dl>:not(.gpill){position:relative;z-index:1;opacity:0;transform:translateX(22px)}
-html.gl body:not(.adm-pg) #dw.op .dl>:not(.gpill){animation:glinx .55s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(var(--i,0) * 32ms + 90ms)}
+html.gl body:not(.adm-pg) #dw.op .dl>:not(.gpill){animation:glinx .38s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(var(--i,0) * 22ms + 60ms)}
 @keyframes glinx{to{opacity:1;transform:none}}
 /* gleitende Glas-Markierung */
 html.gl body:not(.adm-pg) #dw .gpill{position:absolute;z-index:0;left:0;right:0;top:0;height:46px;border-radius:16px;background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:0 6px 18px rgba(123,45,158,.16),inset 0 1px 0 #fff;opacity:0;transition:transform .45s cubic-bezier(.34,1.4,.5,1),height .45s cubic-bezier(.34,1.4,.5,1),opacity .3s;pointer-events:none}
 html.gl body:not(.adm-pg) #dw .dl a.on{background:transparent;border-color:transparent;box-shadow:none}
 html.gl.night body:not(.adm-pg) #dw .gpill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.3)}
-html.gl body:not(.adm-pg) #dw .gbd{animation:glpulse 2.4s ease-in-out infinite}
+
 @keyframes glpulse{50%{box-shadow:0 0 0 6px rgba(217,38,79,0),0 0 14px rgba(217,38,79,.45)}}
 /* Speisekarte aufklappen (wie „Projects“) */
 html.gl body:not(.adm-pg) #dw .gchev{margin-left:auto;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#7b2d9e;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .2s}
@@ -908,8 +908,8 @@ html.gl body:not(.adm-pg) #dw .gsubl em{margin-left:auto;font:700 .75rem/1 var(-
 /* Konto-Panel gleitet herein (wie „Messages“) */
 html.gl body:not(.adm-pg) #dw .dh,html.gl body:not(.adm-pg) #dw .dl,html.gl body:not(.adm-pg) #dw .df{transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .35s}
 html.gl body:not(.adm-pg) #dw.sub .dh,html.gl body:not(.adm-pg) #dw.sub .dl,html.gl body:not(.adm-pg) #dw.sub .df{transform:translateX(-35%);opacity:0;pointer-events:none}
-html.gl body:not(.adm-pg) #dw .gsp{display:block;position:absolute;inset:0;padding:18px 16px;overflow-y:auto;transform:translateX(105%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .35s;pointer-events:none}
-html.gl body:not(.adm-pg) #dw.sub .gsp{transform:none;opacity:1;pointer-events:auto}
+html.gl body:not(.adm-pg) #dw .gsp{display:block;position:absolute;inset:0;visibility:hidden;padding:18px 16px;overflow-y:auto;transform:translateX(105%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .35s;pointer-events:none}
+html.gl body:not(.adm-pg) #dw.sub .gsp{transform:none;opacity:1;pointer-events:auto;visibility:visible}
 html.gl body:not(.adm-pg) #dw .gsph{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 html.gl body:not(.adm-pg) #dw .gbk{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;color:var(--gtx);cursor:pointer;flex:none}
 html.gl body:not(.adm-pg) #dw .gbk svg{width:20px;height:20px;transform:rotate(180deg)}
@@ -932,13 +932,17 @@ html.gl.night body:not(.adm-pg) #dw .gsubl>div,html.gl.night body:not(.adm-pg) #
 html.gl.night body:not(.adm-pg) #dw .gmsg{border-color:rgba(255,255,255,.07)}
 html.gl.night body:not(.adm-pg) #dw .gsph small,html.gl.night body:not(.adm-pg) #dw .gmsg small{color:#a895b8}
 /* Seitenwechsel */
-html.gl body:not(.adm-pg) main.glpg>*{animation:glpgin .5s cubic-bezier(.2,.9,.3,1)}
-@keyframes glpgin{from{opacity:0;transform:translateY(16px) scale(.99);filter:blur(4px)}}
+html.gl body:not(.adm-pg) main.glpg>*{animation:glpgin .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes glpgin{from{opacity:0;transform:translateY(12px)}}
 /* Tab-Icon hüpft beim Aktivieren */
 #gtab a.pop svg{animation:gltab .55s cubic-bezier(.34,1.56,.64,1)}
 @keyframes gltab{30%{transform:translateY(-5px) scale(1.18)}}
 #gtab a span{transition:opacity .25s,transform .3s}
 @media (prefers-reduced-motion:reduce){html.gl #dw .dl>*,html.gl #dw .gmsg{animation:none!important;opacity:1!important;transform:none!important}html.gl main.glpg>*,html.gl #dw .gglow,html.gl #dw .gbd{animation:none!important}}
+
+html.gl body:not(.adm-pg) .cbar.hid{transform:translateY(calc(100% + 130px));opacity:0;pointer-events:none}
+html.gl body:not(.adm-pg) .b:not(.ghost):not(.alt):not(.lt):active::after{animation:glsh2 .6s ease-out}@keyframes glsh2{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+html.gl.night #ckn{background:rgba(28,16,42,.97)!important}
 </style>
 </head><body>
 <a class="skip" href="#" onclick="event.preventDefault();document.querySelector('main').focus()">Zum Inhalt springen</a>
@@ -2027,7 +2031,7 @@ const I={
 };
 // Hintergrund + Tab-Leiste + Overlay einfügen
 const bg=document.createElement('div');bg.id='glbg';bg.setAttribute('aria-hidden','true');bg.innerHTML='<i></i><i></i><i></i><i></i>';document.body.prepend(bg);
-const dwE=document.getElementById('dw');if(dwE){dwE.insertAdjacentHTML('afterbegin','<i class="gglow" aria-hidden="true"><b></b></i>');dwE.insertAdjacentHTML('beforeend','<div class="gsp"></div>');dwE.addEventListener('pointerover',e=>{const t=e.target.closest('#dw .dl a,#dw .dl .gsw');if(t)pill(t)});dwE.addEventListener('pointerleave',()=>pill(actEl()))}
+const dwE=document.getElementById('dw');if(dwE){dwE.insertAdjacentHTML('afterbegin','<i class="gglow" aria-hidden="true"><b></b></i>');dwE.insertAdjacentHTML('beforeend','<div class="gsp"></div>');dwE.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('#dw .dl a,#dw .dl .gsw');if(t)pill(t)});dwE.addEventListener('pointerleave',()=>pill(actEl()))}
 const ov=document.createElement('div');ov.id='gov';ov.onclick=()=>nav(0);document.body.appendChild(ov);
 const T=document.createElement('nav');T.id='gtab';T.setAttribute('aria-label','Schnellnavigation');
 T.innerHTML=`<span class="gind" aria-hidden="true"></span>
