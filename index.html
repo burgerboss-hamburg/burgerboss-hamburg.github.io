@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* Immer neueste Version: bei jedem Hochladen V hier UND in version.json gleich setzen */(function(){var V='20261207-210544';try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===V)return;var k='bbUpd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}})();</script>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/* Immer neueste Version: bei jedem Hochladen V hier UND in version.json gleich setzen */(function(){var V='20261207-211804';try{var u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===V)return;var k='bbUpd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){return}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}})();</script>
 <script>/* Glas-Design Vorschau: ?glass=1 an, ?glass=0 aus */(function(){try{var u=new URL(location.href),q=u.searchParams.get('glass');if(q==='1')localStorage.setItem('bbGl','1');if(q==='0')localStorage.removeItem('bbGl');if(q!==null){u.searchParams.delete('glass');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}if(localStorage.getItem('bbGl')==='1'){document.documentElement.classList.add('gl');if(localStorage.getItem('bbNight')==='1')document.documentElement.classList.add('night')}}catch(e){}})();</script>
 <title>Burger Boss Hamburg – Halal Smash Burger in Barmbek | Online bestellen</title>
 <meta name="description" content="Burger Boss in Hamburg-Barmbek: 100 % Halal Smash Burger, Crispy Chicken und Veggie Burger in der Fuhlsbüttler Straße 110. Online bestellen und abholen, am Tisch per QR-Code bestellen oder Tisch reservieren.">
@@ -837,13 +837,13 @@ html.gl body:not(.adm-pg) #dw .df{margin-top:14px;font-size:.8rem;opacity:.8}
 
 /* ===== Punkte-Ring ===== */
 .glring{display:flex;align-items:center;gap:18px;margin-top:10px}
-.glring svg{width:118px;height:118px;flex:none;transform:rotate(-90deg);overflow:visible}
+.glring svg{display:block;width:118px;height:118px;flex:none;overflow:visible}
 .glring circle{fill:none;stroke-width:11;stroke-linecap:round}
 .glring .bgc{stroke:rgba(123,45,158,.12)}
 .glring .fgc{stroke:url(#glgr);filter:drop-shadow(0 0 8px rgba(217,38,79,.45));transition:stroke-dashoffset 1.4s cubic-bezier(.2,.9,.3,1)}
-.glring .rv{position:relative;width:118px;height:118px;flex:none}
-.glring .rv span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 1.9rem/1 var(--f-serif);color:var(--gold)}
-.glring .rv small{font:700 .7rem/1.4 var(--f-sans);color:var(--muted);letter-spacing:.06em}
+.glring .grv{position:relative;width:118px;height:118px;flex:none}
+.glring .grv span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 1.9rem/1 var(--f-serif);color:var(--gold)}
+.glring .grv small{font:700 .7rem/1.4 var(--f-sans);color:var(--muted);letter-spacing:.06em}
 
 /* ===== Nachtmodus ===== */
 html.gl.night{background:#0d0715;color-scheme:dark}
@@ -876,6 +876,69 @@ html.gl.night #ckn{color:var(--ink)!important}
 html.gl.night body:not(.adm-pg) .toast{background:rgba(255,255,255,.14)}
 html.gl.night .glring .bgc{stroke:rgba(255,255,255,.1)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.gl body:not(.adm-pg){--gs:rgba(255,255,255,.94);--gs2:rgba(255,255,255,.94)}html.gl.night body:not(.adm-pg){--gs:rgba(24,14,36,.96);--gs2:rgba(28,16,42,.96)}html.gl body:not(.adm-pg) #dw{background:rgba(255,255,255,.97)}}
+/* ===== Animationen wie im Video – und mehr ===== */
+html.gl body:not(.adm-pg) #dw{isolation:isolate}
+#dw .gglow,#dw .gsp{display:none}
+html.gl body:not(.adm-pg) #dw .gglow{display:block;position:absolute;z-index:-1;width:230px;height:230px;right:-50px;top:30%;filter:blur(24px);opacity:.6;pointer-events:none;animation:glfloat 7s ease-in-out infinite alternate}
+html.gl body:not(.adm-pg) #dw .gglow b{display:block;width:100%;height:100%;background:linear-gradient(135deg,#9a3fe0,#e0245e);-webkit-mask:var(--icn) center/contain no-repeat;mask:var(--icn) center/contain no-repeat;transform:rotate(-16deg)}
+@keyframes glfloat{to{transform:translate(-14px,-26px) scale(1.08)}}
+/* Einträge erscheinen nacheinander */
+html.gl body:not(.adm-pg) #dw .dl{position:relative}
+html.gl body:not(.adm-pg) #dw .dl>:not(.gpill){position:relative;z-index:1;opacity:0;transform:translateX(22px)}
+html.gl body:not(.adm-pg) #dw.op .dl>:not(.gpill){animation:glinx .55s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(var(--i,0) * 32ms + 90ms)}
+@keyframes glinx{to{opacity:1;transform:none}}
+/* gleitende Glas-Markierung */
+html.gl body:not(.adm-pg) #dw .gpill{position:absolute;z-index:0;left:0;right:0;top:0;height:46px;border-radius:16px;background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:0 6px 18px rgba(123,45,158,.16),inset 0 1px 0 #fff;opacity:0;transition:transform .45s cubic-bezier(.34,1.4,.5,1),height .45s cubic-bezier(.34,1.4,.5,1),opacity .3s;pointer-events:none}
+html.gl body:not(.adm-pg) #dw .dl a.on{background:transparent;border-color:transparent;box-shadow:none}
+html.gl.night body:not(.adm-pg) #dw .gpill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+html.gl body:not(.adm-pg) #dw .gbd{animation:glpulse 2.4s ease-in-out infinite}
+@keyframes glpulse{50%{box-shadow:0 0 0 6px rgba(217,38,79,0),0 0 14px rgba(217,38,79,.45)}}
+/* Speisekarte aufklappen (wie „Projects“) */
+html.gl body:not(.adm-pg) #dw .gchev{margin-left:auto;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#7b2d9e;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .2s}
+html.gl body:not(.adm-pg) #dw .gchev svg{width:18px;height:18px;transform:rotate(90deg)}
+html.gl body:not(.adm-pg) #dw .ggrp.op .gchev{transform:rotate(180deg);background:rgba(123,45,158,.08)}
+html.gl body:not(.adm-pg) #dw .gsubl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.9,.3,1)}
+html.gl body:not(.adm-pg) #dw .ggrp.op .gsubl{grid-template-rows:1fr}
+html.gl body:not(.adm-pg) #dw .gsubl>div{overflow:hidden;margin-left:22px;border-left:1.5px solid rgba(123,45,158,.18)}
+html.gl body:not(.adm-pg) #dw .gsubl a.gsi{position:relative;font:600 .93rem/1.2 var(--f-sans);padding:9px 12px 9px 22px;margin:1px 0;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1),background .2s}
+html.gl body:not(.adm-pg) #dw .ggrp.op .gsubl a.gsi{opacity:1;transform:none;transition-delay:calc(var(--j,0) * 40ms + 80ms)}
+html.gl body:not(.adm-pg) #dw .gsubl a.gsi:before{content:"";position:absolute;left:-1.5px;top:-6px;width:14px;height:24px;border-left:1.5px solid rgba(123,45,158,.18);border-bottom:1.5px solid rgba(123,45,158,.18);border-bottom-left-radius:10px}
+html.gl body:not(.adm-pg) #dw .gsubl i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+html.gl body:not(.adm-pg) #dw .gsubl em{margin-left:auto;font:700 .75rem/1 var(--f-sans);font-style:normal;color:#9a8aa6}
+/* Konto-Panel gleitet herein (wie „Messages“) */
+html.gl body:not(.adm-pg) #dw .dh,html.gl body:not(.adm-pg) #dw .dl,html.gl body:not(.adm-pg) #dw .df{transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .35s}
+html.gl body:not(.adm-pg) #dw.sub .dh,html.gl body:not(.adm-pg) #dw.sub .dl,html.gl body:not(.adm-pg) #dw.sub .df{transform:translateX(-35%);opacity:0;pointer-events:none}
+html.gl body:not(.adm-pg) #dw .gsp{display:block;position:absolute;inset:0;padding:18px 16px;overflow-y:auto;transform:translateX(105%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .35s;pointer-events:none}
+html.gl body:not(.adm-pg) #dw.sub .gsp{transform:none;opacity:1;pointer-events:auto}
+html.gl body:not(.adm-pg) #dw .gsph{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+html.gl body:not(.adm-pg) #dw .gbk{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;color:var(--gtx);cursor:pointer;flex:none}
+html.gl body:not(.adm-pg) #dw .gbk svg{width:20px;height:20px;transform:rotate(180deg)}
+html.gl body:not(.adm-pg) #dw .gsph b{display:block;font:600 1.4rem/1.1 var(--f-serif);color:var(--gtx)}
+html.gl body:not(.adm-pg) #dw .gsph small{display:block;color:#8d7d99;font-size:.82rem;margin-top:3px}
+html.gl body:not(.adm-pg) #dw .gmsg{display:flex;gap:12px;align-items:center;padding:11px 10px;border-radius:16px;text-decoration:none;color:var(--gtx);border-bottom:1px solid rgba(123,45,158,.08);opacity:0;transform:translateY(10px);transition:background .2s}
+html.gl body:not(.adm-pg) #dw.sub .gmsg{animation:glinx .5s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(var(--i,0) * 60ms + 150ms)}
+html.gl body:not(.adm-pg) #dw .gmsg .gav{width:42px;height:42px;font-size:.8rem}
+html.gl body:not(.adm-pg) #dw .gmsg b{display:block;font-size:.95rem}
+html.gl body:not(.adm-pg) #dw .gmsg small{display:block;color:#8d7d99;font-size:.8rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+html.gl body:not(.adm-pg) #dw .gmsg span.t{margin-left:auto;align-self:flex-start;font-size:.75rem;color:#9a8aa6;white-space:nowrap}
+html.gl body:not(.adm-pg) #dw .gsp .glring{margin:4px 0 8px}
+html.gl body:not(.adm-pg) #dw .gsp .glring .grv,html.gl body:not(.adm-pg) #dw .gsp .glring svg{width:92px;height:92px}
+html.gl body:not(.adm-pg) #dw .gsp .glring .grv span{font-size:1.5rem}
+html.gl body:not(.adm-pg) #dw .gsp .acts{display:grid;gap:10px;margin-top:18px}
+html.gl body:not(.adm-pg) #dw .gsp .gmut{text-align:center;color:#8d7d99;font-size:.85rem;margin-top:14px}
+html.gl.night body:not(.adm-pg) #dw .gbk{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+html.gl.night body:not(.adm-pg) #dw .gchev{color:#c58cff}
+html.gl.night body:not(.adm-pg) #dw .gsubl>div,html.gl.night body:not(.adm-pg) #dw .gsubl a.gsi:before{border-color:rgba(255,255,255,.14)}
+html.gl.night body:not(.adm-pg) #dw .gmsg{border-color:rgba(255,255,255,.07)}
+html.gl.night body:not(.adm-pg) #dw .gsph small,html.gl.night body:not(.adm-pg) #dw .gmsg small{color:#a895b8}
+/* Seitenwechsel */
+html.gl body:not(.adm-pg) main.glpg>*{animation:glpgin .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes glpgin{from{opacity:0;transform:translateY(16px) scale(.99);filter:blur(4px)}}
+/* Tab-Icon hüpft beim Aktivieren */
+#gtab a.pop svg{animation:gltab .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes gltab{30%{transform:translateY(-5px) scale(1.18)}}
+#gtab a span{transition:opacity .25s,transform .3s}
+@media (prefers-reduced-motion:reduce){html.gl #dw .dl>*,html.gl #dw .gmsg{animation:none!important;opacity:1!important;transform:none!important}html.gl main.glpg>*,html.gl #dw .gglow,html.gl #dw .gbd{animation:none!important}}
 </style>
 </head><body>
 <a class="skip" href="#" onclick="event.preventDefault();document.querySelector('main').focus()">Zum Inhalt springen</a>
@@ -1964,6 +2027,7 @@ const I={
 };
 // Hintergrund + Tab-Leiste + Overlay einfügen
 const bg=document.createElement('div');bg.id='glbg';bg.setAttribute('aria-hidden','true');bg.innerHTML='<i></i><i></i><i></i><i></i>';document.body.prepend(bg);
+const dwE=document.getElementById('dw');if(dwE){dwE.insertAdjacentHTML('afterbegin','<i class="gglow" aria-hidden="true"><b></b></i>');dwE.insertAdjacentHTML('beforeend','<div class="gsp"></div>');dwE.addEventListener('pointerover',e=>{const t=e.target.closest('#dw .dl a,#dw .dl .gsw');if(t)pill(t)});dwE.addEventListener('pointerleave',()=>pill(actEl()))}
 const ov=document.createElement('div');ov.id='gov';ov.onclick=()=>nav(0);document.body.appendChild(ov);
 const T=document.createElement('nav');T.id='gtab';T.setAttribute('aria-label','Schnellnavigation');
 T.innerHTML=`<span class="gind" aria-hidden="true"></span>
@@ -1976,28 +2040,47 @@ document.body.appendChild(T);
 T.querySelector('.gcart').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(cartN()?coHash():'menu')});
 const RM={home:'home',menu:'menu',order:'order',bestellen:'order',punkte:'punkte',konto:'konto'};
 function tabSync(){const r=RM[route()]||'',ind=T.querySelector('.gind');let on=null;
- T.querySelectorAll('a').forEach(a=>{const m=a.dataset.r===r;a.classList.toggle('on',m);if(m)on=a;m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ T.querySelectorAll('a').forEach(a=>{const m=a.dataset.r===r;if(m&&!a.classList.contains('on')){a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop')}a.classList.toggle('on',m);if(m)on=a;m?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(on&&!on.classList.contains('gcart')){ind.style.left=(on.offsetLeft+4)+'px';ind.style.width=(on.offsetWidth-8)+'px';ind.style.opacity=1}else ind.style.opacity=0;
  document.body.classList.toggle('gtab-off',['admin','pager'].includes(route()));
  const n=cartN(),b=T.querySelector('.gn');if(b.textContent!==String(n)){b.textContent=n;b.hidden=!n;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}}
 addEventListener('resize',()=>tabSync());
 // Seitenmenü
+const DOT=['#8b3fd1','#e0245e','#22c55e','#f59e0b','#3b82f6','#ec4899','#14b8a6','#f97316','#a855f7'];
+let gExp=false;
 const L=(h,ico,t,bd)=>`<a href="#${h}" onclick="nav(0)" class="${route()===h?'on':''}">${ico}<span>${t}</span>${bd||''}</a>`;
-function drawer(){const dl=document.querySelector('#dw .dl');if(!dl)return;const n=cartN(),me=acc&&acc.me,pts=kData&&kData.pts!=null?kData.pts:null;
- dl.innerHTML=`<p class="gsec">Bestellen</p>${L('home',I.home,'Start')}${L('menu',I.menu,'Speisekarte')}${L('bestellen',I.order,'Bestellen',n?`<span class="gbd">${n}</span>`:'')}${L('res',I.cal,'Tisch reservieren')}
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`vor ${Math.max(1,m)} Min.`:m<1440?`vor ${Math.round(m/60)} Std.`:new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})};
+function pill(el){const dl=document.querySelector('#dw .dl'),p=dl&&dl.querySelector('.gpill');if(!p)return;if(!el){p.style.opacity=0;return}
+ const r=el.getBoundingClientRect(),q=dl.getBoundingClientRect();p.style.transform=`translateY(${r.top-q.top}px)`;p.style.height=r.height+'px';p.style.opacity=1}
+const actEl=()=>document.querySelector('#dw .dl a.on:not(.gsi)');
+function drawer(){const dl=document.querySelector('#dw .dl');if(!dl)return;const n=cartN(),me=acc&&acc.me,pts=kData&&kData.pts!=null?kData.pts:null;let C=[];try{C=cats()}catch(e){}
+ const grp=`<div class="ggrp ${gExp?'op':''}"><a href="#menu" onclick="nav(0)" class="${route()==='menu'?'on':''}">${I.menu}<span>Speisekarte</span><span class="gchev" role="button" tabindex="0" aria-label="Kategorien zeigen" aria-expanded="${gExp}" onclick="event.preventDefault();event.stopPropagation();glExp()">${I.chev}</span></a><div class="gsubl"><div>${C.map((c,k)=>`<a href="#menu" class="gsi" style="--j:${k}" onclick="event.preventDefault();glCat(${k})"><i style="background:${DOT[k%DOT.length]};color:${DOT[k%DOT.length]}"></i><span>${esc(c.c)}</span><em>${c.it.filter(x=>!x.off).length}</em></a>`).join('')}</div></div></div>`;
+ dl.innerHTML=`<span class="gpill" aria-hidden="true"></span><p class="gsec">Bestellen</p>${L('home',I.home,'Start')}${grp}${L('bestellen',I.order,'Bestellen',n?`<span class="gbd">${n}</span>`:'')}${L('res',I.cal,'Tisch reservieren')}
  <p class="gsec">Boss Club</p>${L('punkte',I.star,'Boss Club',pts!=null?`<span class="gbd lt">${pts} P</span>`:'')}${L('konto',I.user,'Mein Konto')}${L('rev',I.rev,'Bewertungen')}
  <p class="gsec">Ansicht</p><button type="button" class="gsw" onclick="glNight()" aria-pressed="${H.classList.contains('night')}">${I.moon}<span>Nachtmodus</span><span class="tg" aria-hidden="true"></span></button>
- <a class="gusr" href="#konto" onclick="nav(0)"><span class="gav ${me?'on':''}">${me?esc((me.name||me.e||'?').trim().charAt(0).toUpperCase()):I.user}</span><span><b>${me?esc(me.name||'Mein Konto'):'Anmelden'}</b><small>${me?esc(me.e||''):'Bestellungen & Punkte sehen'}</small></span><span class="ch">${I.chev}</span></a>
- <div class="gsoc">${S.c.ig?`<a href="https://www.instagram.com/${esc(S.c.ig)}" target="_blank" rel="noopener">${I.ig}Instagram</a>`:''}<a href="${mapsHref()}" target="_blank" rel="noopener">${I.pin}Route</a><a href="${telHref(S.c.tel)}">${I.tel}Anrufen</a></div>`}
+ <a class="gusr" href="#konto" onclick="${me?'event.preventDefault();glSub(1)':'nav(0)'}"><span class="gav ${me?'on':''}">${me?esc((me.name||me.e||'?').trim().charAt(0).toUpperCase()):I.user}</span><span><b>${me?esc(me.name||'Mein Konto'):'Anmelden'}</b><small>${me?esc(me.e||''):'Bestellungen & Punkte sehen'}</small></span><span class="ch">${I.chev}</span></a>
+ <div class="gsoc">${S.c.ig?`<a href="https://www.instagram.com/${esc(S.c.ig)}" target="_blank" rel="noopener">${I.ig}Instagram</a>`:''}<a href="${mapsHref()}" target="_blank" rel="noopener">${I.pin}Route</a><a href="${telHref(S.c.tel)}">${I.tel}Anrufen</a></div>`;
+ [...dl.children].filter(c=>!c.classList.contains('gpill')).forEach((c,k)=>c.style.setProperty('--i',k));
+ setTimeout(()=>pill(actEl()),120)}
+window.glExp=function(){gExp=!gExp;const g=document.querySelector('#dw .ggrp');if(g){g.classList.toggle('op',gExp);const c=g.querySelector('.gchev');c&&c.setAttribute('aria-expanded',gExp)}setTimeout(()=>pill(actEl()),470)};
+window.glCat=function(k){nav(0);if(route()!=='menu')go('menu');setTimeout(()=>{const e=document.getElementById('c'+k);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},380)};
+function fillSub(){const sp=document.querySelector('#dw .gsp');if(!sp)return;const me=acc&&acc.me||{},D=kData||{},os=(D.orders||[]).slice(0,5);
+ sp.innerHTML=`<div class="gsph"><button type="button" class="gbk" onclick="glSub(0)" aria-label="Zurück">${I.chev}</button><div><b>Mein Konto</b><small>${esc(me.e||'')}</small></div></div>
+ ${D.pts!=null?`<div class="ptsres">${D.pts} Punkte</div>`:''}<p class="gsec">Letzte Bestellungen</p>
+ ${!kData?'<p class="gmut">Wird geladen …</p>':D.err?`<p class="gmut">${esc(D.err)}</p>`:os.length?os.map((o,i)=>`<a class="gmsg" style="--i:${i}" href="#konto" onclick="nav(0)"><span class="gav" style="background:${DOT[i%DOT.length]}">#${+o.id}</span><span><b>${esc(o.mode||'Bestellung')} · ${eur(+o.total||0)}</b><small>${esc((o.items||[]).filter(l=>+l.p>=0&&l.n!=='Liefergebühr').map(l=>l.q+'× '+l.n).join(', '))}</small></span><span class="t">${ago(+o.t)}</span></a>`).join(''):'<p class="gmut">Noch keine Bestellungen – deine erste wartet! 🍔</p>'}
+ <div class="acts"><a class="b" href="#konto" onclick="nav(0)">Zu meinem Konto</a><a class="b ghost" href="#menu" onclick="nav(0)">Jetzt bestellen</a></div>`;
+ ring(sp,1)}
+window.glSub=function(o){const d=document.getElementById('dw');if(!d)return;if(!o){d.classList.remove('sub');return}fillSub();d.classList.add('sub');d.scrollTop=0;
+ if(!kData&&acc)kApi('me').then(j=>{kData=j;fillSub()}).catch(x=>{kData={err:x.message};fillSub()})};
 // Nachtmodus
 window.glNight=function(){const on=!H.classList.contains('night');H.classList.toggle('night',on);try{on?localStorage.setItem('bbNight','1'):localStorage.removeItem('bbNight')}catch(e){}
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=on?'#0f0818':'#ffffff';drawer()};
 if(H.classList.contains('night')){const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0f0818'}
 // Punkte als leuchtender Ring
-function ring(){if(!['konto','punkte'].includes(route()))return;const el=document.querySelector('main .ptsres');if(!el||el.dataset.gl)return;
+function ring(root,force){if(!force&&!['konto','punkte'].includes(route()))return;const el=(root||document.querySelector('main')).querySelector('.ptsres');if(!el||el.dataset.gl)return;
  const p=parseInt(el.textContent,10);if(!(p>=0))return;const need=+S.pts.need||100,f=Math.min(1,p/need),C=2*Math.PI*52;
  el.dataset.gl=1;const w=document.createElement('div');w.className='glring';
- w.innerHTML=`<div class="rv"><svg viewBox="0 0 118 118"><defs><linearGradient id="glgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2d9e"/><stop offset=".55" stop-color="#b4256f"/><stop offset="1" stop-color="#ff4f7b"/></linearGradient></defs><circle class="bgc" cx="59" cy="59" r="52"/><circle class="fgc" cx="59" cy="59" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span>${p}<small>PUNKTE</small></span></div><p class="note" style="margin:0">${p>=need?`🎉 Du hast ${need} Punkte – ${eur(+S.pts.eur)} Rabatt wartet auf dich!`:`Noch <b>${need-p}</b> Punkte bis ${eur(+S.pts.eur)} Rabatt.`}</p>`;
+ w.innerHTML=`<div class="grv"><svg viewBox="0 0 118 118"><defs><linearGradient id="glgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2d9e"/><stop offset=".55" stop-color="#b4256f"/><stop offset="1" stop-color="#ff4f7b"/></linearGradient></defs><circle class="bgc" cx="59" cy="59" r="52"/><circle class="fgc" transform="rotate(-90 59 59)" cx="59" cy="59" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><span>${p}<small>PUNKTE</small></span></div><p class="note" style="margin:0">${p>=need?`🎉 Du hast ${need} Punkte – ${eur(+S.pts.eur)} Rabatt wartet auf dich!`:`Noch <b>${need-p}</b> Punkte bis ${eur(+S.pts.eur)} Rabatt.`}</p>`;
  const nx=el.nextElementSibling;if(nx&&nx.classList.contains('note'))nx.remove();el.replaceWith(w);requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=w.querySelector('.fgc');if(c)c.style.strokeDashoffset=C*(1-f)}))}
 // Flug-Animation in den Warenkorb
 let pre=null;
@@ -2007,9 +2090,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.add,[onclick*="
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!d.animate){d.remove();return}
   d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-90}px) scale(1.2)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:.6}],{duration:720,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{d.remove();const g=T.querySelector('.gc');g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}},40)},true);
 // In bestehende Funktionen einhängen
-const _r=render;render=function(){const x=_r.apply(this,arguments);try{tabSync();ring();if(document.querySelector('#dw.op'))drawer()}catch(e){console.warn(e)}return x};
+let lastRt=route();const _r=render;render=function(){const x=_r.apply(this,arguments);try{const rt=route(),m=document.querySelector('main');if(rt!==lastRt&&m&&!['home','admin'].includes(rt)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){m.classList.remove('glpg');void m.offsetWidth;m.classList.add('glpg')}lastRt=rt;tabSync();ring();if(document.querySelector('#dw.op'))drawer()}catch(e){console.warn(e)}return x};
 const _u=updCart;updCart=function(){const x=_u.apply(this,arguments);try{tabSync()}catch(e){}return x};
-const _n=nav;nav=function(o){if(o)try{drawer()}catch(e){}ov.classList.toggle('op',!!o);return _n.apply(this,arguments)};
+const _n=nav;nav=function(o){if(o)try{drawer()}catch(e){}else{const d=document.getElementById('dw');if(d)setTimeout(()=>d.classList.remove('sub'),400)}ov.classList.toggle('op',!!o);return _n.apply(this,arguments)};
 const _k=kApi;kApi=function(){return _k.apply(this,arguments).then(j=>{setTimeout(()=>{try{ring()}catch(e){}},0);return j})};
 const mo=new MutationObserver(()=>{try{ring()}catch(e){}});mo.observe(document.querySelector('main'),{childList:true});
 setTimeout(tabSync,0);
