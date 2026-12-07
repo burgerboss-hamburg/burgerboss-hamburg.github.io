@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /druck/
 
-Sitemap: https://burgerboss-hamburg.github.io/sitemap.xml
+Sitemap: https://burgerboss-barmbek.de/sitemap.xml
